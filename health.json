@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-05T01:47:55.631Z",
+  "checked": "2026-12-05T18:51:10.164Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -163,6 +163,66 @@
     },
     "https://dolphin-emu.org/docs/guides/performance-guide/": {
       "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/148588": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/148591": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.google.com/pixelphone/answer/15738422?hl=en": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-galaxy-s26-fe-delivering-latest-flagship-features-what-matters-most/": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/pixel-11-pro-fold/": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://insights.samsung.com/2026/07/29/your-guide-to-samsung-galaxy-z-fold8-ultra-z-fold8-and-z-flip8/": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.samsung.com/global/sustainability/popup/popup_doc/AYUr5BbKFUkAIx_C/": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.samsung.com/global/sustainability/popup/popup_doc/AYUr46NKFTIAIx_C/": {
+      "at": "2026-12-05T18:51:10.164Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-galaxy-a27-5g-immersive-display-awesome-intelligence-more-users/": {
+      "at": "2026-12-05T18:51:10.164Z",
       "status": 200,
       "method": "GET"
     }
