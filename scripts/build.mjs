@@ -1,5 +1,8 @@
 import { priceBlock, shoppingNotes } from "../public/price-summary.mjs";
 import { loadCatalog } from "./catalog.mjs";
+import { shopPage } from "./shop-page.mjs";
+import { models as showroomModels } from "../public/shop/models.mjs";
+import { build as bundle } from "esbuild";
 import { license } from "../public/directory.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -82,6 +85,15 @@ if (fs.existsSync(out)) {
 }
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync("public", out, { recursive: true });
+await bundle({
+  entryPoints: ["scripts/shop-room.mjs"],
+  bundle: true,
+  minify: true,
+  format: "esm",
+  outfile: "dist/shop/room.bundle.mjs",
+  legalComments: "linked",
+});
+fs.copyFileSync("node_modules/three/LICENSE", "dist/shop/three-license.txt");
 function file(p, s) {
   const dest = path.join(out, p);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -135,6 +147,13 @@ function app(p, title, desc, slot) {
       '"><p>Loading the interactive tool…</p></div><noscript><p>Enable JavaScript to use this tool, or <a href="/phones/">browse the phone catalog</a>.</p></noscript>',
   );
 }
+put(
+  "/shop/",
+  "3D phone shop",
+  "Explore a virtual phone shop, handle six scale models and try interactive screen previews.",
+  shopPage(),
+  false,
+);
 put(
   "/",
   "Independent phone finder and buying guide",
@@ -299,7 +318,13 @@ for (const p of catalog) {
       p.id +
       '">Price history &amp; alerts</a><a class="secondary" href="/compare/?first=' +
       p.id +
-      '">Compare a phone</a></div></section>' +
+      '">Compare a phone</a>' +
+      (showroomModels.some((m) => m.id === p.id)
+        ? '<a class="secondary" href="/shop/?phone=' +
+          p.id +
+          '">Try in 3D shop</a>'
+        : "") +
+      "</div></section>" +
       shoppingNotes(p) +
       '<section class="panel"><h2>Specifications</h2><dl>' +
       compareRows

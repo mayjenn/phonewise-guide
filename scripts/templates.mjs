@@ -9,6 +9,7 @@ export const brand =
 const links = [
   ["/finder/", "Phone finder"],
   ["/compare/", "Compare"],
+  ["/shop/", "3D shop"],
   ["/prices/", "Price tracker"],
   ["/guides/", "Guides"],
 ];
@@ -16,12 +17,19 @@ export const navLinks = links
   .map(([u, l]) => '<a href="' + u + '">' + l + "</a>")
   .join("");
 export function frame({ title, desc, body, path, origin, verify }) {
-  return `<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | Phonewise</title><meta name="description" content="${e(desc)}"><meta name="color-scheme" content="dark light"><link rel="icon" href="/assets/mark.svg"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css">${origin ? '<link rel="canonical" href="' + e(origin + path) + '">' : ""}${verify ? '<meta name="google-site-verification" content="' + e(verify) + '">' : ""}<meta property="og:title" content="${e(title)} | Phonewise"><meta property="og:description" content="${e(desc)}">${origin ? '<meta property="og:image" content="' + e(origin) + '/assets/hero.webp">' : ""}</head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap head">${brand}<nav aria-label="Main">${navLinks.replace('href="' + path + '"', 'aria-current="page" href="' + path + '"')}</nav><div class="head-actions"><button type="button" class="round" id="theme" aria-label="Switch color theme">${icon("sun")}</button><a class="navcta" href="/finder/">Find my phone</a><button class="round menu" id="menubtn" aria-expanded="false" aria-controls="mobilenav" aria-label="Navigation">${icon("menu")}</button></div></div><div id="mobilenav" hidden>${navLinks}<a href="/upgrade/">Upgrade check</a></div></header><main id="main">${body}</main><footer><div class="wrap foot">${brand}<div><a href="/method/">How we rank</a><a href="/privacy/">Privacy &amp; disclosures</a><a href="/dashboard/">Dashboard</a><button id="preferences" type="button">Privacy choices</button></div></div></footer><dialog id="consent"><form method="dialog"><h2>Privacy choices</h2><p>Allow optional analytics to help us improve Phonewise. Your quiz answers and personal quotes stay in this browser. Advertising has a separate consent process if enabled.</p><div class="actions"><button value="no" class="secondary">Decline analytics</button><button value="yes" class="primary">Allow analytics</button></div></form></dialog><script type="module" src="/app.mjs"></script></body></html>`;
+  return `<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | Phonewise</title><meta name="description" content="${e(desc)}"><meta name="color-scheme" content="dark light"><link rel="icon" href="/assets/mark.svg"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css">${path === "/shop/" ? '<link rel="stylesheet" href="/shop/shop.css">' : ""}${origin ? '<link rel="canonical" href="' + e(origin + path) + '">' : ""}${verify ? '<meta name="google-site-verification" content="' + e(verify) + '">' : ""}<meta property="og:title" content="${e(title)} | Phonewise"><meta property="og:description" content="${e(desc)}">${origin ? '<meta property="og:image" content="' + e(origin) + '/assets/hero.webp">' : ""}</head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap head">${brand}<nav aria-label="Main">${navLinks.replace('href="' + path + '"', 'aria-current="page" href="' + path + '"')}</nav><div class="head-actions"><button type="button" class="round" id="theme" aria-label="Switch color theme">${icon("sun")}</button><a class="navcta" href="/finder/">Find my phone</a><button class="round menu" id="menubtn" aria-expanded="false" aria-controls="mobilenav" aria-label="Navigation">${icon("menu")}</button></div></div><div id="mobilenav" hidden>${navLinks}<a href="/upgrade/">Upgrade check</a></div></header><main id="main">${body}</main><footer><div class="wrap foot">${brand}<div><a href="/method/">How we rank</a><a href="/privacy/">Privacy &amp; disclosures</a><a href="/dashboard/">Dashboard</a><button id="preferences" type="button">Privacy choices</button></div></div></footer><dialog id="consent"><form method="dialog"><h2>Privacy choices</h2><p>Allow optional analytics to help us improve Phonewise. Your quiz answers and personal quotes stay in this browser. Advertising has a separate consent process if enabled.</p><div class="actions"><button value="no" class="secondary">Decline analytics</button><button value="yes" class="primary">Allow analytics</button></div></form></dialog><script type="module" src="/app.mjs"></script></body></html>`;
 }
 export const intro = (k, h, p) =>
   `<div class="intro"><a class="crumb" href="/">Phonewise</a><span class="crumbsep">/</span><span class="crumb">${e(k)}</span><h1>${e(h)}</h1><p>${e(p)}</p></div>`;
 export function home(phones) {
   const tools = [
+    [
+      "layers",
+      "mint",
+      "Visit the 3D shop",
+      "Pick up a phone, turn it over and try its screen.",
+      "/shop/",
+    ],
     [
       "layers",
       "violet",

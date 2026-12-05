@@ -46,7 +46,11 @@ const executablePath =
     "/usr/bin/google-chrome",
     "/usr/bin/chromium",
   ].find((x) => fs.existsSync(x));
-const browser = await chromium.launch({ executablePath, headless: true });
+const browser = await chromium.launch({
+  executablePath,
+  headless: true,
+  args: ["--enable-unsafe-swiftshader"],
+});
 fs.mkdirSync(".qa", { recursive: true });
 try {
   for (const [name, width, height] of [
@@ -203,6 +207,70 @@ try {
       await page.locator("#price-links").innerText(),
       /Galaxy S24 Ultra/,
     );
+    await goto("/shop/");
+    const room = page.locator("#shop-scene");
+    await page.waitForFunction(
+      () => document.querySelector(".room-status").hidden,
+    );
+    await room.screenshot({ path: ".qa/" + name + "-shop-room.png" });
+    await page.getByRole("button", { name: "Google", exact: true }).click();
+    const viewport = await room.locator("canvas").boundingBox();
+    const fov = viewport.width < viewport.height ? 67 : 48;
+    const focal = viewport.height / (2 * Math.tan((fov * Math.PI) / 360));
+    await page.mouse.click(
+      viewport.x + viewport.width / 2 - (0.395 * focal) / 1.5,
+      viewport.y + viewport.height * 0.5,
+    );
+    const bench = page.locator("#shop-bench");
+    await bench
+      .getByRole("heading", { name: "Pixel 8", exact: true })
+      .waitFor();
+    await bench.getByRole("button", { name: "Show back" }).click();
+    assert.equal(await page.locator("#rotation").inputValue(), "180");
+    await bench.getByRole("button", { name: "Show front" }).click();
+    await bench.getByRole("button", { name: "Notes", exact: false }).click();
+    await bench.getByRole("textbox").fill("Test the keyboard");
+    await bench
+      .getByRole("button", { name: "Return to demo home screen" })
+      .click();
+    await bench
+      .getByRole("button", { name: "Wallpapers", exact: false })
+      .click();
+    await bench.getByRole("button", { name: "Apricot" }).click();
+    await bench
+      .getByRole("button", { name: "Return to demo home screen" })
+      .click();
+    await page.locator("#bench-compare").selectOption("5");
+    assert.match(await page.locator("#bench-info").innerText(), /8.2 mm wider/);
+    await bench.getByRole("button", { name: "Show back" }).click();
+    await bench.screenshot({ path: ".qa/" + name + "-shop-compare.png" });
+    await bench.getByRole("button", { name: "Put back" }).click();
+    await room.focus();
+    const before = await room.screenshot();
+    await page.keyboard.down("w");
+    await page.waitForTimeout(220);
+    await page.keyboard.up("w");
+    assert(
+      !before.equals(await room.screenshot()),
+      "Walking must change the rendered scene",
+    );
+    await page
+      .getByRole("button", { name: "Buying tools", exact: true })
+      .click();
+    await page.mouse.click(
+      viewport.x + viewport.width / 2,
+      viewport.y + viewport.height / 2,
+    );
+    await page.waitForURL("**/compare/");
+    if (name === "small") {
+      await page.route("**/shop/room.bundle.mjs", (route) => route.abort());
+      await goto("/shop/?phone=iphone-15");
+      await page.locator("#shop-scene.no-render").waitFor();
+      await bench
+        .getByRole("heading", { name: "iPhone 15", exact: true })
+        .waitFor();
+      await page.keyboard.press("Escape");
+    }
     await goto("/dashboard/");
     await page.locator("#owner").waitFor();
     if (fs.existsSync("reports/owner-key.pem")) {
