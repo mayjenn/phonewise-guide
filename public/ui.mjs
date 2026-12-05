@@ -51,6 +51,10 @@ export const condOpts = conditions.map((c) => [c, cap(c)]);
 export const personal = () =>
   get("quotes", []).filter((x) => x.origin === "personal");
 export const allOffers = (market) => [...market.offers, ...personal()];
+export const displayOffers = (market) => [
+  ...allOffers(market),
+  ...(market.listings || []),
+];
 export const event = (name, params = {}) => {
   if (window.gtag && get("analytics", false))
     window.gtag("event", name, params);

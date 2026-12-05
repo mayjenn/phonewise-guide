@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { day, shortlist, validOffer, trend } from "../public/engine.mjs";
+import {
+  bestByCondition,
+  priceRows,
+  costComparison,
+} from "../public/price-summary.mjs";
 const now = Date.parse("2026-12-05T10:00:00Z");
 const p = (id, dex = false) => ({
   id,
@@ -15,6 +20,37 @@ const offer = (id, price, condition = "new") => ({
   price,
   condition,
   seen: new Date(now).toISOString(),
+});
+test("condition prices exclude expired quotes and label unknown shipping", () => {
+  const seen = new Date().toISOString();
+  const base = {
+    id: "a",
+    condition: "used",
+    seller: "Example",
+    seen,
+    price: 199,
+    shippingKnown: false,
+    grade: "Good",
+  };
+  const rows = [
+    base,
+    { ...base, id: "b", price: 1 },
+    { ...base, condition: "refurbished", price: 259, shippingKnown: true },
+    { ...base, price: 2, seen: new Date(Date.now() - day).toISOString() },
+  ];
+  assert.equal(bestByCondition("a", rows).used.price, 199);
+  assert.match(costComparison(p("a"), rows), /\$60/);
+  assert.match(
+    priceRows(p("a"), rows, true),
+    /Shipping and handling at checkout/,
+  );
+  assert.equal(
+    bestByCondition("a", [
+      ...rows,
+      { ...base, price: 210, shippingKnown: true },
+    ]).used.price,
+    210,
+  );
 });
 test("hard requirements, budget ties, condition, freshness, missing prices", () => {
   const rows = [p("a"), p("b", true), p("c", true), p("d", true)];

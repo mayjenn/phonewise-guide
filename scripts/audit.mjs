@@ -14,7 +14,7 @@ for (const p of catalog) {
   assert(p.storage == null || p.storage > 0);
   assert(p.name && p.brand && p.os);
 }
-for (const o of market.offers) {
+for (const o of [...market.offers, ...market.listings]) {
   assert(catalog.some((p) => p.id === o.id));
   assert(o.price > 0);
   assert.equal(new URL(o.url).protocol, "https:");

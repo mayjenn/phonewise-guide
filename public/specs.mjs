@@ -1,4 +1,5 @@
 import { escapeHTML as e, money } from "./engine.mjs";
+import { priceBlock } from "./price-summary.mjs";
 export const portrait = (p) =>
   p.brand === "Google"
     ? "lavender"
@@ -20,11 +21,11 @@ export const sources = (urls) =>
     )
     .join("") +
   "</div>";
-export function cards(rows) {
+export function cards(rows, offers) {
   return rows
     .map(
       (p) =>
-        `<a class="phonecard" href="/phones/${p.id}/" data-brand="${e(p.brand)}"><div class="portrait ${portrait(p)}"><img loading="lazy" alt="" width="70" height="140" src="/assets/handset-${portrait(p)}.webp"></div><div><span class="micro">${e(p.brand)}</span><h3>${e(p.name)}</h3><p>${[p.storage ? p.storage + " GB" : null, p.hz ? p.hz + " Hz" : null].filter(Boolean).join(" · ") || e(p.chip || p.os)}</p><small>${p.directory ? "Regional hardware record" : p.msrp ? "Launch price <strong>" + money(p.msrp) + "</strong>" : "Launch price unavailable"}</small></div></a>`,
+        `<a class="phonecard" href="/phones/${p.id}/" data-brand="${e(p.brand)}"><div class="portrait ${portrait(p)}"><img loading="lazy" alt="" width="70" height="140" src="/assets/handset-${portrait(p)}.webp"></div><div><span class="micro">${e(p.brand)}</span><h3>${e(p.name)}</h3><p>${[p.storage ? p.storage + " GB" : null, p.hz ? p.hz + " Hz" : null].filter(Boolean).join(" · ") || e(p.chip || p.os)}</p>${p.directory ? "<small>Regional hardware record</small>" : ""}</div>${priceBlock(p, offers)}</a>`,
     )
     .join("");
 }

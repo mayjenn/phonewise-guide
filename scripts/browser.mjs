@@ -110,6 +110,30 @@ try {
     );
     await page.reload();
     await page.getByRole("button", { name: "Remove" }).click();
+    await goto("/phones/galaxy-s25/");
+    const detail = page.locator(".price-rows.expanded");
+    await page.waitForFunction(() =>
+      document
+        .querySelector(".price-rows.expanded [data-condition=used]")
+        ?.textContent.includes("Your quote"),
+    );
+    assert.match(
+      await detail.locator("[data-condition=used]").innerText(),
+      /\$245/,
+    );
+    assert.deepEqual(await detail.locator("dt").allTextContents(), [
+      "Launch price",
+      "New",
+      "Refurbished",
+      "Used",
+    ]);
+    assert(
+      await page.getByRole("heading", { name: "Before you pay" }).isVisible(),
+    );
+    await page.screenshot({
+      path: ".qa/" + name + "-phone-prices.png",
+      fullPage: true,
+    });
     await goto("/finder/");
     await page.locator("[name=budget]").fill("250");
     await page.locator("[name=os]").selectOption("Android");
@@ -129,10 +153,7 @@ try {
     await page.locator("[name=b]").selectOption("iphone-17e");
     await page.getByRole("button", { name: "Compare these phones" }).click();
     await page.waitForURL("**/galaxy-s25-vs-iphone-17e/");
-    assert.match(
-      await page.locator("table").first().innerText(),
-      /Samsung DeX/,
-    );
+    assert.match(await page.locator("#spec-table").innerText(), /Samsung DeX/);
     await goto("/upgrade/");
     await page.getByRole("button", { name: "Check my upgrade" }).click();
     assert.match(

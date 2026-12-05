@@ -1,6 +1,15 @@
 import { initial, derive, activities } from "./preferences.mjs";
+import { priceBlock } from "./price-summary.mjs";
 import { shortlist, escapeHTML as e, money } from "./engine.mjs";
-import { num, select, condOpts, event, allOffers, offerText } from "./ui.mjs";
+import {
+  num,
+  select,
+  condOpts,
+  event,
+  allOffers,
+  displayOffers,
+  offerText,
+} from "./ui.mjs";
 export function finder(root, { catalog, market }) {
   let d = initial(),
     step = 0;
@@ -163,6 +172,7 @@ export function finder(root, { catalog, market }) {
   }
   function result() {
     const n = derive(d),
+      display = displayOffers(market),
       r = shortlist(catalog, allOffers(market), n),
       top = r.priced[0],
       unverified = [];
@@ -277,7 +287,7 @@ export function finder(root, { catalog, market }) {
               x.phone.id +
               '/">' +
               e(x.phone.name) +
-              "</a> · " +
+              "</a>" +
               offerText(x.offer) +
               "</p>",
           )
@@ -293,7 +303,7 @@ export function finder(root, { catalog, market }) {
         (!top ? "open" : "") +
         "><summary>" +
         r.unknown.length +
-        " hardware matches need a price</summary><p>Add a delivered quote to compare a model with your budget.</p>" +
+        " hardware matches need a delivered price</summary><p>Add a delivered quote to compare a model with your budget.</p>" +
         r.unknown
           .map(
             (x) =>
@@ -302,9 +312,7 @@ export function finder(root, { catalog, market }) {
               '">' +
               e(x.phone.name) +
               "</a> · " +
-              (x.phone.msrp
-                ? money(x.phone.msrp) + " at launch"
-                : "Launch price unavailable") +
+              priceBlock(x.phone, display) +
               "</div>",
           )
           .join("") +

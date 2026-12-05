@@ -1,3 +1,4 @@
+import { priceBlock, shoppingNotes } from "../public/price-summary.mjs";
 import { loadCatalog } from "./catalog.mjs";
 import { license } from "../public/directory.mjs";
 import fs from "node:fs";
@@ -27,6 +28,7 @@ const editorial = fs.existsSync("data/editorial.json")
   ? read("data/editorial.json")
   : [];
 market.offers.push(...editorial);
+market.listings = read("data/used-listings.json");
 if (fs.existsSync("data/manufacturer-history.json"))
   for (const x of read("data/manufacturer-history.json")) {
     const row = market.history.find(
@@ -217,9 +219,7 @@ function comparison(a, b, root = false) {
     desc,
     intro("Comparison", title, desc) +
       form +
-      '<div class="panel"><div id="spec-table">' +
-      table(a, b) +
-      "</div>" +
+      '<div class="panel">' +
       '<h3 class="sectiontitle">Current prices</h3><div id="pair-prices" data-a="' +
       a.id +
       '" data-b="' +
@@ -233,7 +233,9 @@ function comparison(a, b, root = false) {
       '">' +
       e(b.name) +
       " prices by condition</a></div>" +
-      '<div id="pair-sources">' +
+      '<div id="spec-table">' +
+      table(a, b) +
+      '</div><div id="pair-sources">' +
       sources([...new Set([...a.sources, ...b.sources])]) +
       "</div>" +
       "</div>",
@@ -285,12 +287,23 @@ for (const p of catalog) {
           ? "Regional hardware record. Confirm the model number and carrier compatibility before buying."
           : "U.S. model specifications and buying information."),
     ) +
-      '<div class="panel"><div class="actions"><a class="primary" href="/prices/?phone=' +
+      '<section class="panel"><h2>Launch and current prices</h2><p>' +
+      (p.directory
+        ? "Regional model. Confirm the exact variant with the seller."
+        : "U.S. unlocked model" +
+          (p.storage ? " · " + p.storage + " GB" : "") +
+          ".") +
+      " Prices are before tax. Where shipping is extra, check the delivered total with the seller. Current quotes expire after 24 hours or when the sale ends.</p>" +
+      priceBlock(p, null, true) +
+      '<div class="actions"><a class="primary" href="/prices/?phone=' +
       p.id +
-      '">Compare prices</a><a class="secondary" href="/compare/?first=' +
+      '">Price history &amp; alerts</a><a class="secondary" href="/compare/?first=' +
       p.id +
-      '">Compare a phone</a></div><dl>' +
+      '">Compare a phone</a></div></section>' +
+      shoppingNotes(p) +
+      '<section class="panel"><h2>Specifications</h2><dl>' +
       compareRows
+        .filter(([k]) => k !== "msrp")
         .map(
           ([k, l]) =>
             "<dt><strong>" + l + "</strong></dt><dd>" + val(p, k) + "</dd>",
@@ -300,7 +313,7 @@ for (const p of catalog) {
       sources(p.sources) +
       (p.directory ? license : "") +
       partners +
-      "</div>",
+      "</section>",
   );
 }
 put(
@@ -405,7 +418,7 @@ article(
   [
     [
       "Cheapest qualifying offer",
-      "We first filter the covered U.S. base models by your hard requirements. Among matching offers we sort by the reported device price plus known shipping, before sales tax. Trade-ins, contracts and activation discounts are excluded. A local quote participates only in your browser. Missing prices stay outside the ranking.",
+      "We first filter the covered U.S. base models by your hard requirements. Among matching offers we sort by the reported device price plus known shipping, before sales tax. Trade-ins, contracts and activation discounts are excluded. Used listings from digiCircle show the ordinary item price. Shipping and handling vary by order, so only offers with a known delivered price qualify for a budget recommendation or price alert. A local quote participates only in your browser. Missing prices stay outside the ranking.",
     ],
     [
       "Comparable evidence",

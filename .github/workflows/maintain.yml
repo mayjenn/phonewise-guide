@@ -39,6 +39,7 @@ jobs:
           LICENSED_FEED_TOKEN: ${{ secrets.LICENSED_FEED_TOKEN }}
         run: |
           python scripts/google_store.py
+          python scripts/used_listings.py
           node scripts/refresh.mjs
           node scripts/monitor.mjs
       - name: Encrypt the weekly business report
@@ -54,6 +55,7 @@ jobs:
         run: |
           if [ "$(date -u +%u)" = 1 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then node scripts/experiment.mjs; fi
       - run: npm test
+      - run: python scripts/test_used_listings.py
       - run: npm run build
       - run: npm run browser
       - name: Save validated observations

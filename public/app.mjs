@@ -1,5 +1,10 @@
 import { money, conditions, validOffer, escapeHTML as e } from "./engine.mjs";
-import { allOffers, cap } from "./ui.mjs";
+import { displayOffers, cap } from "./ui.mjs";
+import {
+  bestByCondition,
+  priceRows,
+  costComparison,
+} from "./price-summary.mjs";
 import { currentFile } from "./live.mjs";
 import { get, save, event } from "./ui.mjs";
 import { icon } from "./icons.mjs";
@@ -138,7 +143,15 @@ if (!feed) {
   const f = $("#finder"),
     p = $("#prices"),
     quotes = $("#pair-prices");
-  if (f || p || quotes || $("#dashboard")) {
+  const blocks = document.querySelectorAll("[data-price-id]");
+  if (
+    f ||
+    p ||
+    quotes ||
+    blocks.length ||
+    $("#dashboard") ||
+    $("#catalog-search")
+  ) {
     const live = await currentFile("market.json", null);
     if (
       Array.isArray(live?.market?.offers) &&
@@ -146,37 +159,71 @@ if (!feed) {
     ) {
       feed.market = live.market;
       feed.live = true;
+    } else if (!feed.market) {
+      feed.market = await fetch("/market.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((doc) => doc?.market)
+        .catch(() => null);
+    }
+  }
+  if (blocks.length && feed.market && !$("#catalog-search")) {
+    const offers = displayOffers(feed.market);
+    for (const el of blocks) {
+      const { priceId: id, name, storage, msrp } = el.dataset;
+      el.innerHTML = priceRows(
+        { id, name, storage, msrp: Number(msrp) || null },
+        offers,
+        el.classList.contains("expanded"),
+        feed.market.history,
+      );
+      if (el.classList.contains("expanded")) {
+        const tip = costComparison({ id }, offers);
+        if (tip) {
+          const note = document.createElement("p");
+          note.className = "quiet";
+          note.textContent = tip;
+          el.after(note);
+        }
+      }
     }
   }
   if (quotes) {
     const ids = [quotes.dataset.a, quotes.dataset.b],
-      offers = allOffers(feed.market).filter((o) => validOffer(o));
+      offers = displayOffers(feed.market).filter((o) => validOffer(o));
     const pricesFor = (c) =>
       ids
         .map((id) => {
-          const o = offers
-            .filter((o) => o.id === id && o.condition === c)
-            .sort((a, b) => a.price - b.price)[0];
+          const o = bestByCondition(id, offers)[c];
           return (
             "<td>" +
             (o
               ? money(o.price) +
                 " · " +
-                e(o.origin === "personal" ? "Your quote" : o.seller)
-              : "Unavailable") +
+                e(o.origin === "personal" ? "Your quote" : o.seller) +
+                (o.shippingKnown === false ? " · Plus shipping" : "")
+              : "No quote") +
             "</td>"
           );
         })
         .join("");
     quotes.innerHTML =
-      '<div class="comparison"><table><caption>Delivered prices before tax</caption><thead><tr><th>Condition</th>' +
+      '<div class="comparison"><table><caption>U.S. prices before tax</caption><thead><tr><th>Condition</th>' +
       ids
         .map(
           (id) =>
             "<th>" + e(feed.catalog.find((p) => p.id === id)?.name) + "</th>",
         )
         .join("") +
-      "</tr></thead><tbody>" +
+      "</tr></thead><tbody><tr><th>Launch price</th>" +
+      ids
+        .map(
+          (id) =>
+            "<td>" +
+            money(feed.catalog.find((p) => p.id === id)?.msrp) +
+            "</td>",
+        )
+        .join("") +
+      "</tr>" +
       conditions
         .map((c) => "<tr><th>" + cap(c) + "</th>" + pricesFor(c) + "</tr>")
         .join("") +

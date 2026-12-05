@@ -1,3 +1,4 @@
+import { priceRows } from "./price-summary.mjs";
 import { rssRoot } from "./live.mjs";
 import {
   alertTargets,
@@ -13,6 +14,7 @@ import {
   cap,
   condOpts,
   allOffers,
+  displayOffers,
   offerText,
   get,
   save,
@@ -50,39 +52,17 @@ export function prices(root, { catalog, market, live }) {
       select("Condition to track", "condition", condOpts, condition) +
       '</div><h2 class="sectiontitle">' +
       e(phone.name) +
-      ' prices</h2><div class="metrics">' +
-      conditions
-        .map((c) => {
-          const o = rows
-            .filter((x) => x.condition === c)
-            .sort((a, b) => a.price - b.price)[0];
-          return (
-            '<div class="metric"><span>' +
-            cap(c) +
-            "</span><strong>" +
-            (o ? money(o.price) : "—") +
-            "</strong><small>" +
-            (o
-              ? o.origin === "personal"
-                ? "Your quote"
-                : e(o.seller)
-              : "Price unavailable") +
-            "</small></div>"
-          );
-        })
-        .join("") +
-      "</div>" +
+      ' prices</h2><dl class="price-rows expanded">' +
+      priceRows(phone, displayOffers(market), true, market.history) +
+      "</dl>" +
       (offer
         ? "<p>" + offerText(offer) + "</p>"
-        : "<p>No fresh " +
+        : "<p>No delivered " +
           condition +
           " quote for this configuration. Enter a delivered price below to compare one you found.</p>") +
       '<p class="small muted">' +
       (phone.directory ? "Regional hardware record" : "U.S. model") +
       (phone.storage ? " · " + phone.storage + " GB" : "") +
-      (phone.msrp
-        ? " · " + money(phone.msrp) + " at launch"
-        : " · Launch price unavailable") +
       "</p></div>" +
       '<div class="duo"><section class="panel"><h2>Buy now or wait?</h2><p>' +
       (t

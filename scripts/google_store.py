@@ -1,4 +1,4 @@
-"""Record public U.S. product-page price facts for three reviewed Google Store variants."""
+"""Record public U.S. product-page price facts for reviewed Google Store variants."""
 import hashlib
 import json
 import re
@@ -11,6 +11,10 @@ from pathlib import Path
 BASE = "https://store.google.com"
 ROBOTS_HASH = "9620ee231bb74c437f13a0fa520c12561e17c7ad8d694e77439c9fc790f30da4"
 PRODUCTS = [
+    ("pixel-8a", "refurbished_pixel_8a", "Pixel 8a", 128, "refurbished"),
+    ("pixel-8", "refurbished_pixel_8", "Pixel 8", 128, "refurbished"),
+    ("pixel-8-pro", "refurbished_pixel_8_pro", "Pixel 8 Pro", 128, "refurbished"),
+    ("pixel-9-pro", "refurbished_pixel_9_pro", "Pixel 9 Pro", 128, "refurbished"),
     ("pixel-9", "refurbished_pixel_9", "Pixel 9", 128, "refurbished"),
     ("pixel-10a", "pixel_10a", "Pixel 10a", 128, "new"),
     ("pixel-11", "pixel_11", "Pixel 11", 256, "new"),
@@ -60,9 +64,9 @@ def quote(html, model, storage, condition):
         if not base or not unlocked or base[1] != unlocked[1]:
             return None
         return float(unlocked[1].replace(",", ""))
-    if "Refurbished "+model not in text or "Unlocked and compatible with any carrier" not in text:
+    if not re.search(r"Refurbished (?:Google )?"+re.escape(model)+r" Original Retail Price", text) or "Unlocked and compatible with any carrier" not in text:
         return None
-    match = re.search(rf"Choose your storage space\s+1\s+{storage}\s?GB "+price+r" Add to cart", text)
+    match = re.search(rf"Choose your storage space\s+1\s+{storage}\s?GB "+price+r"(?: \d+\s?(?:GB|TB)(?: \$[\d,.]+)?)* Add to cart", text)
     return float(match[1].replace(",", "")) if match else None
 
 def main():

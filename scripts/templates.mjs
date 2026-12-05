@@ -44,7 +44,7 @@ export function home(phones) {
       "/upgrade/",
     ],
   ];
-  const picks = ["pixel-10a", "iphone-17e", "galaxy-a16-5g"].map((id) =>
+  const picks = ["pixel-8", "iphone-17", "galaxy-s25"].map((id) =>
     phones.find((p) => p.id === id),
   );
   return `<section class="hero wrap"><div class="stage"><picture><source media="(max-width:600px)" srcset="/assets/hero-mobile.webp"><img src="/assets/hero.webp" width="1280" height="853" fetchpriority="high" alt="Three illustrative phones in graphite, lavender and black"></picture></div><div class="hero-copy"><div class="eyebrow"><span class="bar"></span> Independent phone guide</div><h1>How much phone<br>do you <em>really</em> need?</h1><p>Find the lowest-priced phone that fits how you use it. See what you can skip, and whether it’s worth upgrading at all.</p><div class="actions"><a class="primary" href="/finder/">${icon("sliders")} Find my phone</a><a class="secondary" href="/compare/">${icon("layers")} Compare phones</a></div><div class="hero-meta">${icon("shield")} Commission-independent rankings</div></div></section><div class="wrap homebody"><section><div class="sectionline"><h2>Buying tools</h2><span class="rule"></span></div><div class="tools">${tools.map(([i, c, h, p, u]) => `<a class="tool" href="${u}"><span class="iconbox ${c}">${icon(i)}</span><div><h3>${h}</h3><p>${p}</p></div></a>`).join("")}</div></section><section><div class="sectionline"><div><span class="eyebrow">The catalog</span><h2>Explore phones</h2></div><a class="textlink" href="/phones/">Browse all ${phones.length} phones</a></div><div class="phonegrid">${cards(picks)}</div></section></div>`;

@@ -1,6 +1,6 @@
 import { fitsExtras } from "./preferences.mjs";
 import { validOffer } from "./engine.mjs";
-import { allOffers, select } from "./ui.mjs";
+import { displayOffers, select } from "./ui.mjs";
 import { cards, table, sources } from "./specs.mjs";
 import { escapeHTML as e } from "./engine.mjs";
 const norm = (s) =>
@@ -116,7 +116,7 @@ export function directory(catalog, market) {
     "</div>";
   function render() {
     const n = Object.fromEntries(new FormData(extra));
-    const offers = allOffers(market).filter((o) => validOffer(o));
+    const offers = displayOffers(market).filter((o) => validOffer(o));
     const matches = catalog.filter(
       (p) =>
         (!brand.value || p.brand === brand.value) &&
@@ -137,10 +137,11 @@ export function directory(catalog, market) {
               (!n.condition ||
                 n.condition === "any" ||
                 o.condition === n.condition) &&
-              (!Number(n.budget) || o.price <= Number(n.budget)),
+              (!Number(n.budget) ||
+                (o.shippingKnown !== false && o.price <= Number(n.budget))),
           )),
     );
-    list.innerHTML = cards(matches.slice(0, limit));
+    list.innerHTML = cards(matches.slice(0, limit), offers);
     status.textContent = matches.length
       ? matches.length + " matching phone configurations"
       : "No matching models. Try clearing a filter or changing the search.";
