@@ -32,3 +32,9 @@ The 90-day experiment checks demand across the finder, comparison pages, conditi
 
 [Original videos and publishing setup](media/README.md). After authorizing the owned channel and placing the site URL in its profile, set YOUTUBE_APPROVED=yes. The weekly publishing job processes one finished video and records its ID to avoid repeat uploads.
 
+
+## Catalog coverage and usage filters
+
+The finder uses sourced U.S. buying-guide records, including archival labels where known. The catalog and comparison tool also cover regional Android hardware records. All pairs can be shared by URL. The source-linked regional hardware adaptation in data/hardware-directory.json is distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and credits [LineageOS Wiki contributors](https://github.com/LineageOS/lineage_wiki). It normalizes phone names, chipsets, displays, capacity, model numbers, storage and release facts from the revision recorded in that file. Refresh using scripts/import_directory.py with PyYAML and an actual checkout, then run the normal build and browser checks. Regional records stay available for comparisons. The U.S. finder requires a verified regional model and fresh qualifying offer for a purchase ranking.
+
+The four-step finder derives editable storage and refresh requirements from daily activities. Camera, desktop, charging, screen size, battery capacity and support filters require documented evidence. Title-specific game/emulator performance and daily endurance are shown as checks when measurements are missing. Quiz answers stay on the device. Both original videos can also be watched in the refurbished iPhone and battery buying guides.

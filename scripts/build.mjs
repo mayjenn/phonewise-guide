@@ -1,3 +1,5 @@
+import { loadCatalog } from "./catalog.mjs";
+import { license } from "../public/directory.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -18,7 +20,7 @@ import {
 } from "../public/engine.mjs";
 const read = (p) =>
   JSON.parse(fs.readFileSync(p, "utf8").replace(/^\uFEFF/, ""));
-const catalog = read("data/catalog.json"),
+const catalog = loadCatalog(),
   guides = read("data/guides.json"),
   market = read("data/market.json");
 const editorial = fs.existsSync("data/editorial.json")
@@ -63,6 +65,19 @@ const config = {
 };
 const retail = read("data/retail.json");
 const out = "dist";
+if (fs.existsSync(out)) {
+  if (
+    fs.lstatSync(out).isSymbolicLink() ||
+    path.dirname(path.resolve(out)) !== process.cwd()
+  )
+    throw Error("Unexpected build directory");
+  if (
+    fs.existsSync(path.join(out, "index.html")) &&
+    !fs.readFileSync(path.join(out, "index.html"), "utf8").includes("Phonewise")
+  )
+    throw Error("Unrecognized build output");
+  fs.rmSync(out, { recursive: true });
+}
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync("public", out, { recursive: true });
 function file(p, s) {
@@ -70,7 +85,18 @@ function file(p, s) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, s);
 }
-file("data.json", JSON.stringify({ catalog, market, config }));
+file(
+  "data.json",
+  JSON.stringify({
+    catalog,
+    market,
+    config,
+    hardwareAttribution:
+      "Regional hardware records adapted from LineageOS Wiki contributors, CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/",
+  }),
+);
+file("market.json", JSON.stringify({ market }));
+file("config.json", JSON.stringify({ config }));
 if (config.ads)
   file(
     "ads.txt",
@@ -78,7 +104,7 @@ if (config.ads)
   );
 const pages = [];
 function put(p, title, desc, body, wrap = true) {
-  pages.push(p);
+  if (!p.startsWith("/phones/hw-")) pages.push(p);
   file(
     p.slice(1) + "index.html",
     frame({
@@ -88,7 +114,12 @@ function put(p, title, desc, body, wrap = true) {
       origin,
       verify: process.env.SEARCH_CONSOLE_VERIFICATION,
       body: wrap ? '<div class="wrap page">' + body + "</div>" : body,
-    }),
+    }).replace(
+      "</head>",
+      p.startsWith("/phones/hw-")
+        ? '<meta name="robots" content="noindex, follow"></head>'
+        : "</head>",
+    ),
   );
 }
 function app(p, title, desc, slot) {
@@ -136,28 +167,21 @@ app(
 put(
   "/phones/",
   "Phone catalog",
-  "Explore the U.S. base configurations in our buying guide.",
+  "Search U.S. buying guides and regional phone specifications.",
   intro(
     "Catalog",
     "Phone catalog",
-    "Explore base storage, software support and buying notes for each model.",
+    "Search by model, brand or hardware number. U.S. buying guides include regional pricing where available.",
   ) +
-    '<div class="filters" id="filters">' +
-    ["All", "Apple", "Google", "Samsung"]
-      .map(
-        (b, i) =>
-          '<button aria-pressed="' +
-          !i +
-          '" class="' +
-          (!i ? "active" : "") +
-          '">' +
-          b +
-          "</button>",
-      )
+    '<div class="panel fields"><label class="field">Search phones<input id="catalog-search" type="search" placeholder="Model, brand or regional model number"></label><label class="field">Brand<select id="catalog-brand"><option value="">All brands</option>' +
+    [...new Set(catalog.map((p) => p.brand))]
+      .sort()
+      .map((b) => "<option>" + e(b) + "</option>")
       .join("") +
-    '</div><div class="phonegrid">' +
-    cards(catalog) +
-    "</div>",
+    '</select></label></div><details class="panel"><summary>More filters</summary><form class="stack" id="refine"></form></details><button type="button" class="secondary" id="clear-filters">Clear filters</button><p class="small muted" id="catalog-count" aria-live="polite"></p><div class="phonegrid" id="phone-list">' +
+    cards(catalog.slice(0, 30)) +
+    '</div><button class="secondary" id="more-phones">Show more phones</button>' +
+    license,
 );
 const phoneOptions = (id) =>
   catalog
@@ -168,7 +192,9 @@ const phoneOptions = (id) =>
         'value="' +
         p.id +
         '">' +
-        e(p.name) +
+        e(
+          p.name + " · " + p.brand + (p.directory ? " · " + p.id.slice(3) : ""),
+        ) +
         "</option>",
     )
     .join("");
@@ -177,12 +203,12 @@ const a0 = catalog.find((p) => p.id === "pixel-10a"),
 function comparison(a, b, root = false) {
   const title = root ? "Compare phones" : a.name + " vs. " + b.name,
     desc =
-      "Compare base U.S. models across display, battery, gaming, emulation, DeX and software support.";
+      "Compare exact models across display, battery, gaming, emulation, DeX and software support.";
   const p = root ? "/compare/" : "/compare/" + a.id + "-vs-" + b.id + "/";
   const form =
-    '<form class="panel" id="pair"><div class="fields"><label class="field">First phone<select name="a">' +
+    '<form class="panel" id="pair"><div class="fields"><label class="field">First phone<input type="search" data-search-select="a" aria-label="Search first phone" placeholder="Search by model or brand"><select name="a" aria-label="First phone">' +
     phoneOptions(a.id) +
-    '</select></label><label class="field">Second phone<select name="b">' +
+    '</select></label><label class="field">Second phone<input type="search" data-search-select="b" aria-label="Search second phone" placeholder="Search by model or brand"><select name="b" aria-label="Second phone">' +
     phoneOptions(b.id) +
     '</select></label></div><div class="actions"><button class="primary">Compare these phones</button><output aria-live="polite"></output></div></form>';
   put(
@@ -191,13 +217,14 @@ function comparison(a, b, root = false) {
     desc,
     intro("Comparison", title, desc) +
       form +
-      '<div class="panel">' +
+      '<div class="panel"><div id="spec-table">' +
       table(a, b) +
+      "</div>" +
       '<h3 class="sectiontitle">Current prices</h3><div id="pair-prices" data-a="' +
       a.id +
       '" data-b="' +
       b.id +
-      '"></div><div class="duo"><a href="/prices/?phone=' +
+      '"></div><div class="duo" id="price-links"><a href="/prices/?phone=' +
       a.id +
       '">' +
       e(a.name) +
@@ -206,12 +233,16 @@ function comparison(a, b, root = false) {
       '">' +
       e(b.name) +
       " prices by condition</a></div>" +
+      '<div id="pair-sources">' +
       sources([...new Set([...a.sources, ...b.sources])]) +
+      "</div>" +
       "</div>",
   );
 }
 comparison(a0, b0, true);
-const sorted = [...catalog].sort((a, b) => a.id.localeCompare(b.id));
+const sorted = catalog
+  .filter((p) => p.legacyFeeds)
+  .sort((a, b) => a.id.localeCompare(b.id));
 for (let i = 0; i < sorted.length; i++)
   for (const b of sorted.slice(i + 1)) comparison(sorted[i], b);
 for (const p of catalog) {
@@ -245,8 +276,15 @@ for (const p of catalog) {
   put(
     "/phones/" + p.id + "/",
     p.name + " buying guide",
-    p.notes,
-    intro("Catalog", p.name, p.notes) +
+    p.notes || p.name + " specifications and buying information.",
+    intro(
+      "Catalog",
+      p.name,
+      p.notes ||
+        (p.directory
+          ? "Regional hardware record. Confirm the model number and carrier compatibility before buying."
+          : "U.S. model specifications and buying information."),
+    ) +
       '<div class="panel"><div class="actions"><a class="primary" href="/prices/?phone=' +
       p.id +
       '">Compare prices</a><a class="secondary" href="/compare/?first=' +
@@ -260,6 +298,7 @@ for (const p of catalog) {
         .join("") +
       "</dl>" +
       sources(p.sources) +
+      (p.directory ? license : "") +
       partners +
       "</div>",
   );
@@ -288,6 +327,41 @@ put(
       .join("") +
     "</div>",
 );
+const episodeIds = {
+  "used-vs-refurbished-iphone": "refurbished-deal",
+  "phone-battery-capacity-vs-runtime": "upgrade-check",
+};
+function videoFor(id) {
+  const slug = episodeIds[id];
+  if (!slug) return "";
+  const title = read("media/episodes.json")[slug].title;
+  for (const ext of ["mp4", "jpg"]) {
+    file(
+      "videos/" + slug + "." + ext,
+      fs.readFileSync("media/output/" + slug + "." + ext),
+    );
+  }
+  file(
+    "videos/" + slug + ".vtt",
+    "WEBVTT\n\n" +
+      fs
+        .readFileSync("media/output/" + slug + ".srt", "utf8")
+        .replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2"),
+  );
+  return (
+    "<section><h2>" +
+    e(title) +
+    '</h2><video controls playsinline preload="none" poster="/videos/' +
+    slug +
+    '.jpg" aria-label="' +
+    e(title) +
+    '"><source src="/videos/' +
+    slug +
+    '.mp4" type="video/mp4"><track src="/videos/' +
+    slug +
+    '.vtt" kind="captions" srclang="en" label="English"></video></section>'
+  );
+}
 for (const g of guides)
   put(
     "/guides/" + g.id + "/",
@@ -305,6 +379,7 @@ for (const g of guides)
             "</p></section>",
         )
         .join("") +
+      videoFor(g.id) +
       sources(g.sources) +
       '<div class="actions"><a class="primary" href="/finder/">Find my phone</a></div></article>',
   );
@@ -365,7 +440,7 @@ article(
     ],
     [
       "Hosting and analytics",
-      'Cloudflare serves the site and processes connection information such as IP addresses to deliver and protect it. A daily market update may be requested from GitHub, which receives your connection details. Optional Google Analytics, when configured and enabled by you, records page views and general actions such as completing the finder and viewing a model. We do not send raw budgets, stored quotes or contact information. Use Privacy choices in the footer to withdraw. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy</a> · <a href="https://policies.google.com/privacy">Google privacy</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>.',
+      'Cloudflare serves the site and processes connection information such as IP addresses to deliver and protect it. Free Cloudflare Web Analytics, when enabled on the project, measures aggregate visits and performance without advertising cookies. A daily market update may be requested from GitHub, which receives your connection details. Optional Google Analytics, when configured and enabled by you, records page views and general actions such as completing the finder and viewing a model. We do not send raw budgets, stored quotes or contact information. Use Privacy choices in the footer to withdraw. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy</a> · <a href="https://policies.google.com/privacy">Google privacy</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>.',
     ],
     [
       "Advertising and external links",
@@ -402,4 +477,8 @@ file(
       .join("") +
     "</urlset>",
 );
-console.log(pages.length + " HTML pages built for " + origin);
+console.log(
+  pages.length +
+    " primary pages plus regional hardware references built for " +
+    origin,
+);

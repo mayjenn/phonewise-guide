@@ -1,10 +1,15 @@
 import fs from "node:fs";
-import { conditions, escapeHTML as e, validOffer } from "../public/engine.mjs";
+import {
+  alertTargets,
+  conditions,
+  escapeHTML as e,
+  validOffer,
+} from "../public/engine.mjs";
 const { catalog, market } = JSON.parse(fs.readFileSync("dist/data.json"));
 const origin = new URL(
   process.env.SITE_URL || "https://phonewise-guide.pages.dev",
 ).origin;
-for (const p of catalog)
+for (const p of catalog.filter((p) => !p.directory))
   for (const condition of conditions) {
     const dir = "dist/feeds/" + p.id + "/" + condition;
     fs.mkdirSync(dir, { recursive: true });
@@ -13,7 +18,7 @@ for (const p of catalog)
         (o) => o.id === p.id && o.condition === condition && validOffer(o),
       )
       .sort((a, b) => a.price - b.price);
-    for (let target = 50; target <= 2000; target += 50) {
+    for (const target of alertTargets(p)) {
       const o = offers.find((o) => o.price <= target);
       const link = origin + "/prices/?phone=" + p.id;
       const title = p.name + " " + condition + " at $" + target + " or less";

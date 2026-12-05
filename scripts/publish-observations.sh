@@ -12,7 +12,7 @@ if git -C "$work" ls-remote --exit-code --heads origin observations > /dev/null;
   git -C "$work" reset --mixed FETCH_HEAD
 fi
 cp -R dist/feeds "$work/feeds"
-cp dist/data.json dist/health.json dist/latest-report.json "$work/"
+cp dist/data.json dist/market.json dist/health.json dist/latest-report.json "$work/"
 git -C "$work" config user.name phonewise-maintenance
 git -C "$work" config user.email github-actions[bot]@users.noreply.github.com
 git -C "$work" add -A

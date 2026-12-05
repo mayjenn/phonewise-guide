@@ -3,7 +3,9 @@ import { allOffers, cap } from "./ui.mjs";
 import { currentFile } from "./live.mjs";
 import { get, save, event } from "./ui.mjs";
 import { icon } from "./icons.mjs";
-import { finder, upgrade } from "./finder.mjs";
+import { upgrade } from "./finder.mjs";
+import { finder } from "./usage.mjs";
+import { directory, setupComparison } from "./directory.mjs";
 import { prices } from "./prices.mjs";
 import { dashboard } from "./dashboard.mjs";
 const $ = (s) => document.querySelector(s);
@@ -46,7 +48,11 @@ dialog.addEventListener("close", () => {
   }
   location.reload();
 });
-const feed = await fetch("/data.json")
+const feed = await fetch(
+  document.querySelector("#finder,#prices,#pair,#catalog-search,#dashboard")
+    ? "/data.json"
+    : "/config.json",
+)
   .then((r) => {
     if (!r.ok) throw Error("Catalog unavailable");
     return r.json();
@@ -128,11 +134,12 @@ if (!feed) {
         location.reload();
     });
   }
+  if ($("#pair")) setupComparison(feed.catalog);
   const f = $("#finder"),
     p = $("#prices"),
     quotes = $("#pair-prices");
   if (f || p || quotes || $("#dashboard")) {
-    const live = await currentFile("data.json", null);
+    const live = await currentFile("market.json", null);
     if (
       Array.isArray(live?.market?.offers) &&
       Array.isArray(live.market.history)
@@ -184,42 +191,27 @@ if (!feed) {
   }
   if ($("#upgrade")) upgrade($("#upgrade"));
   if ($("#dashboard")) dashboard($("#dashboard"), feed);
-  if ($("#filters"))
-    $("#filters").onclick = (ev) => {
-      const b = ev.target.closest("button");
-      if (!b) return;
-      const brand = b.textContent;
-      document
-        .querySelectorAll("[data-brand]")
-        .forEach(
-          (c) => (c.hidden = brand !== "All" && brand !== c.dataset.brand),
-        );
-      $("#filters")
-        .querySelectorAll("button")
-        .forEach((n) => {
-          n.classList.toggle("active", n === b);
-          n.setAttribute("aria-pressed", String(n === b));
-        });
-    };
+  if ($("#catalog-search")) directory(feed.catalog, feed.market);
   const pair = $("#pair");
   if (pair) {
-    const first = new URLSearchParams(location.search).get("first");
-    if (feed.catalog.some((p) => p.id === first)) {
-      pair.elements.a.value = first;
-      if (pair.elements.b.value === first)
-        pair.elements.b.value = feed.catalog.find((p) => p.id !== first).id;
-    }
     pair.onsubmit = (ev) => {
       ev.preventDefault();
       const a = pair.elements.a.value,
         b = pair.elements.b.value;
-      if (a === b) {
+      if (!a || !b || a === b) {
         pair.querySelector("output").textContent =
           "Choose two different phones.";
         return;
       }
       event("compare_complete");
-      location.assign("/compare/" + [a, b].sort().join("-vs-") + "/");
+      const staticPair = [a, b].every(
+        (id) => feed.catalog.find((p) => p.id === id)?.legacyFeeds,
+      );
+      location.assign(
+        staticPair
+          ? "/compare/" + [a, b].sort().join("-vs-") + "/"
+          : "/compare/?" + new URLSearchParams({ a, b }),
+      );
     };
   }
 }

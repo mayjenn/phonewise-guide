@@ -1,11 +1,7 @@
 import { icon } from "../public/icons.mjs";
 import { escapeHTML as e, money } from "../public/engine.mjs";
-export const portrait = (p) =>
-  p.brand === "Google"
-    ? "lavender"
-    : p.brand === "Apple"
-      ? "silver"
-      : "graphite";
+import { cards } from "../public/specs.mjs";
+export { cards, sources, compareRows, val, table } from "../public/specs.mjs";
 export const brand =
   '<a class="brand" href="/" aria-label="Phonewise home">' +
   icon("mark") +
@@ -24,29 +20,6 @@ export function frame({ title, desc, body, path, origin, verify }) {
 }
 export const intro = (k, h, p) =>
   `<div class="intro"><a class="crumb" href="/">Phonewise</a><span class="crumbsep">/</span><span class="crumb">${e(k)}</span><h1>${e(h)}</h1><p>${e(p)}</p></div>`;
-export const sources = (urls) =>
-  '<div class="sources"><h3>Sources</h3>' +
-  urls
-    .map(
-      (u, i) =>
-        '<a href="' +
-        e(u) +
-        '">' +
-        e(new URL(u).hostname.replace(/^www\./, "")) +
-        " · " +
-        (i + 1) +
-        "</a>",
-    )
-    .join("") +
-  "</div>";
-export function cards(rows) {
-  return rows
-    .map(
-      (p) =>
-        `<a class="phonecard" href="/phones/${p.id}/" data-brand="${e(p.brand)}"><div class="portrait ${portrait(p)}"><img loading="lazy" alt="" width="70" height="140" src="/assets/handset-${portrait(p)}.webp"></div><div><span class="micro">${e(p.brand)}</span><h3>${e(p.name)}</h3><p>${p.storage} GB · ${p.hz} Hz</p><small>Launch price <strong>${money(p.msrp)}</strong></small></div></a>`,
-    )
-    .join("");
-}
 export function home(phones) {
   const tools = [
     [
@@ -75,37 +48,4 @@ export function home(phones) {
     phones.find((p) => p.id === id),
   );
   return `<section class="hero wrap"><div class="stage"><picture><source media="(max-width:600px)" srcset="/assets/hero-mobile.webp"><img src="/assets/hero.webp" width="1280" height="853" fetchpriority="high" alt="Three illustrative phones in graphite, lavender and black"></picture></div><div class="hero-copy"><div class="eyebrow"><span class="bar"></span> Independent phone guide</div><h1>How much phone<br>do you <em>really</em> need?</h1><p>Find the lowest-priced phone that fits how you use it. See what you can skip, and whether it’s worth upgrading at all.</p><div class="actions"><a class="primary" href="/finder/">${icon("sliders")} Find my phone</a><a class="secondary" href="/compare/">${icon("layers")} Compare phones</a></div><div class="hero-meta">${icon("shield")} Commission-independent rankings</div></div></section><div class="wrap homebody"><section><div class="sectionline"><h2>Buying tools</h2><span class="rule"></span></div><div class="tools">${tools.map(([i, c, h, p, u]) => `<a class="tool" href="${u}"><span class="iconbox ${c}">${icon(i)}</span><div><h3>${h}</h3><p>${p}</p></div></a>`).join("")}</div></section><section><div class="sectionline"><div><span class="eyebrow">The catalog</span><h2>Explore phones</h2></div><a class="textlink" href="/phones/">Browse all ${phones.length} phones</a></div><div class="phonegrid">${cards(picks)}</div></section></div>`;
-}
-export const compareRows = [
-  ["os", "Operating system"],
-  ["storage", "Base storage (GB)"],
-  ["msrp", "U.S. launch price"],
-  ["display", "Display"],
-  ["hz", "Maximum refresh rate (Hz)"],
-  ["chip", "Chipset"],
-  ["gaming", "Gaming evidence"],
-  ["emulation", "Emulation evidence"],
-  ["battery", "Battery evidence"],
-  ["dex", "Samsung DeX"],
-  ["support", "Software support"],
-  ["release", "U.S. release"],
-  ["notes", "Buying notes"],
-];
-export const val = (p, k) =>
-  k === "support"
-    ? e(p.support) +
-      (p.supportYears
-        ? " Approximate end year: " +
-          (Number(p.release.slice(0, 4)) + p.supportYears) +
-          "."
-        : "")
-    : k === "dex"
-      ? p.dex
-        ? "Supported"
-        : "Unavailable"
-      : k === "msrp"
-        ? money(p.msrp)
-        : e(p[k]);
-export function table(a, b) {
-  return `<div class="comparison"><table><caption>${e(a.name)} vs. ${e(b.name)}</caption><thead><tr><th scope="col">Feature</th><th scope="col">${e(a.name)}</th><th scope="col">${e(b.name)}</th></tr></thead><tbody>${compareRows.map(([k, l]) => '<tr><th scope="row">' + l + "</th><td>" + val(a, k) + "</td><td>" + val(b, k) + "</td></tr>").join("")}</tbody></table></div>`;
 }

@@ -1,10 +1,13 @@
+import { fitsExtras } from "./preferences.mjs";
 export const conditions = ["new", "refurbished", "used"];
 export const money = (value) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
-  }).format(value);
+  !Number.isFinite(value)
+    ? "Unavailable"
+    : new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
+      }).format(value);
 export const escapeHTML = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -30,13 +33,18 @@ export function matches(phone, needs) {
   const supported =
     !needs.years ||
     (phone.supportYears &&
-      Number(phone.release.slice(0, 4)) + phone.supportYears > neededThrough);
+      Number(String(phone.release || phone.releaseYear || "").slice(0, 4)) +
+        phone.supportYears >
+        neededThrough);
   return (
+    fitsExtras(phone, needs) &&
+    !phone.directory &&
+    !phone.archival &&
     supported &&
     (!needs.os || needs.os === phone.os) &&
     (!needs.dex || phone.dex) &&
     phone.storage >= (needs.storage || 0) &&
-    phone.hz >= (needs.hz || 0)
+    (!needs.hz || (Number.isFinite(phone.hz) && phone.hz >= needs.hz))
   );
 }
 export function shortlist(phones, offers, needs, now = Date.now()) {
@@ -48,7 +56,10 @@ export function shortlist(phones, offers, needs, now = Date.now()) {
           (o) =>
             o.id === phone.id &&
             validOffer(o, now) &&
-            (!needs.condition || o.condition === needs.condition),
+            (!needs.condition ||
+              (needs.condition === "new-or-refurbished"
+                ? ["new", "refurbished"].includes(o.condition)
+                : o.condition === needs.condition)),
         )
         .sort((a, b) => a.price - b.price);
       return { phone, offer: prices[0] };
@@ -59,7 +70,7 @@ export function shortlist(phones, offers, needs, now = Date.now()) {
       .sort((a, b) => a.offer.price - b.offer.price),
     unknown: rows
       .filter((r) => !r.offer)
-      .sort((a, b) => a.phone.msrp - b.phone.msrp),
+      .sort((a, b) => (a.phone.msrp ?? Infinity) - (b.phone.msrp ?? Infinity)),
     over: rows.filter((r) => r.offer && r.offer.price > needs.budget).length,
   };
 }
@@ -95,3 +106,8 @@ export function trend(history, id, condition, price, now = Date.now()) {
     days: rows.length,
   };
 }
+
+export const alertTargets = (p) =>
+  p.legacyFeeds
+    ? Array.from({ length: 40 }, (_, i) => (i + 1) * 50)
+    : [100, 150, 200, 250, 300, 400, 500, 600, 750, 1000, 1250, 1500, 2000];

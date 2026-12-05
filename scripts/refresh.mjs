@@ -1,9 +1,10 @@
+import { loadCatalog } from "./catalog.mjs";
 import fs from "node:fs";
 import { conditions, validOffer, day } from "../public/engine.mjs";
 const read = (p) =>
   JSON.parse(fs.readFileSync(p, "utf8").replace(/^\uFEFF/, ""));
 const market = read("data/market.json"),
-  catalog = read("data/catalog.json"),
+  catalog = loadCatalog().filter((p) => !p.directory),
   retail = read("data/retail.json");
 const endpoint = process.env.LICENSED_FEED_URL;
 function permitted(value) {

@@ -67,3 +67,45 @@ test("trend needs comparable history and respects projection bounds", () => {
   assert(t.buy);
   assert.equal(t.projected, 80);
 });
+
+test("usage answers change requirements and uncertain features never pass hard filters", async () => {
+  const { initial, derive } = await import("../public/preferences.mjs");
+  const profile = initial();
+  profile.activities = ["photo", "games", "work"];
+  profile.camera = "lens";
+  profile.media = "keep";
+  profile.gameType = "competitive";
+  profile.desktop = "yes";
+  profile.wireless = true;
+  const needs = derive(profile);
+  assert.equal(needs.storage, 256);
+  assert.equal(needs.hz, 120);
+  assert.equal(needs.dex, true);
+  const phone = {
+    ...p("verified", true),
+    storage: 256,
+    wireless: true,
+    telephoto: true,
+  };
+  const phones = [
+    phone,
+    { ...phone, id: "unknown", telephoto: null },
+    { ...phone, id: "regional", directory: true },
+  ];
+  const rows = shortlist(
+    phones,
+    phones.map((x) => offer(x.id, 200)),
+    needs,
+    now,
+  );
+  assert.deepEqual(
+    rows.priced.map((x) => x.phone.id),
+    ["verified"],
+  );
+  profile.activities = ["social"];
+  const simple = derive(profile);
+  assert.equal(simple.storage, 128);
+  assert.equal(simple.hz, 0);
+  assert.equal(simple.telephoto, false);
+  assert.equal(simple.dex, false);
+});

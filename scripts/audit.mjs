@@ -7,10 +7,12 @@ assert(catalog.length >= 8);
 for (const p of catalog) {
   assert.match(p.id, /^[a-z0-9-]+$/);
   assert(
-    p.sources.length >= 2 &&
+    p.sources.length >= 1 &&
       p.sources.every((u) => new URL(u).protocol === "https:"),
   );
-  assert(p.msrp > 0 && p.storage > 0 && p.release);
+  assert(p.msrp == null || p.msrp > 0);
+  assert(p.storage == null || p.storage > 0);
+  assert(p.name && p.brand && p.os);
 }
 for (const o of market.offers) {
   assert(catalog.some((p) => p.id === o.id));

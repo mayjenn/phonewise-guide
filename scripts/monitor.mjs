@@ -1,5 +1,6 @@
+import { loadCatalog } from "./catalog.mjs";
 import fs from "node:fs";
-const catalog = JSON.parse(fs.readFileSync("data/catalog.json"));
+const catalog = loadCatalog().filter((p) => !p.directory);
 const guides = JSON.parse(fs.readFileSync("data/guides.json"));
 const urls = [...new Set([...catalog, ...guides].flatMap((x) => x.sources))];
 const state = fs.existsSync("data/health.json")

@@ -115,7 +115,12 @@ try {
     await page.locator("[name=os]").selectOption("Android");
     await page.locator("[name=condition]").selectOption("used");
     await page.getByRole("button", { name: "Continue" }).click();
-    await page.locator("[name=dex]").check();
+    await page.locator("[name=activity][value=work]").check();
+    await page.locator("[name=activity][value=games]").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.locator("[name=desktop]").selectOption("yes");
+    await page.locator("[name=gameType]").selectOption("competitive");
+    await page.locator("[name=title]").fill("Example racing game");
     await page.getByRole("button", { name: "Show my matches" }).click();
     assert.match(await page.locator("#finder").innerText(), /Galaxy S25/);
     assert.match(await page.locator("#finder").innerText(), /Your quote/);
@@ -135,15 +140,47 @@ try {
       /Keep your current phone/,
     );
     await goto("/phones/");
-    await page
-      .locator("#filters")
-      .getByRole("button", { name: "Google" })
-      .click();
+    await page.locator("#catalog-brand").selectOption("Google");
+    await page.locator("#catalog-search").fill("Pixel 10");
+    await page.waitForFunction(() =>
+      document.querySelector("#catalog-count").textContent.includes("matching"),
+    );
+    assert((await page.locator(".phonecard").count()) > 0);
     assert.equal(
-      await page
-        .locator('.phonecard:visible:not([data-brand="Google"])')
-        .count(),
+      await page.locator('.phonecard:not([data-brand="Google"])').count(),
       0,
+    );
+    await page.getByText("More filters", { exact: true }).click();
+    await page.locator("#refine [name=condition]").selectOption("refurbished");
+    await page.locator("#catalog-search").fill("no-such-device");
+    await page.getByText(/No matching models/).waitFor();
+    await page.locator("#clear-filters").click();
+    await page.locator("#catalog-search").fill("Galaxy S24 Ultra");
+    assert(
+      await page
+        .locator("#phone-list")
+        .innerText()
+        .then((s) => s.includes("Galaxy S24 Ultra")),
+    );
+    await goto("/compare/");
+    await page.locator('[data-search-select="a"]').fill("Galaxy S24 Ultra");
+    await page.locator("[name=a]").selectOption("galaxy-s24-ultra");
+    await page.locator("[name=b]").selectOption("iphone-17e");
+    await page.getByRole("button", { name: "Compare these phones" }).click();
+    await page.waitForURL("**/compare/?a=galaxy-s24-ultra&b=iphone-17e");
+    await page
+      .getByRole("heading", {
+        name: "Galaxy S24 Ultra vs. iPhone 17e",
+        exact: true,
+      })
+      .waitFor();
+    await page
+      .locator("#spec-table")
+      .getByText("Samsung DeX", { exact: true })
+      .waitFor();
+    assert.match(
+      await page.locator("#price-links").innerText(),
+      /Galaxy S24 Ultra/,
     );
     await goto("/dashboard/");
     await page.locator("#owner").waitFor();

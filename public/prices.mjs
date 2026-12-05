@@ -1,5 +1,6 @@
 import { rssRoot } from "./live.mjs";
 import {
+  alertTargets,
   money,
   escapeHTML as e,
   conditions,
@@ -24,13 +25,10 @@ export function prices(root, { catalog, market, live }) {
     condition = "new",
     feedback = "";
   const phones = catalog.map((p) => [p.id, p.name]);
-  const targets = Array.from({ length: 40 }, (_, i) => [
-    (i + 1) * 50,
-    "$" + (i + 1) * 50,
-  ]);
   function render() {
     const phone = catalog.find((p) => p.id === id),
       rows = allOffers(market).filter((o) => o.id === id && validOffer(o));
+    const targets = alertTargets(phone).map((v) => [v, money(v)]);
     const offer = rows
       .filter((o) => o.condition === condition)
       .sort((a, b) => a.price - b.price)[0];
@@ -79,11 +77,13 @@ export function prices(root, { catalog, market, live }) {
         : "<p>No fresh " +
           condition +
           " quote for this configuration. Enter a delivered price below to compare one you found.</p>") +
-      '<p class="small muted">U.S. base model · ' +
-      phone.storage +
-      " GB · " +
-      money(phone.msrp) +
-      " at launch</p></div>" +
+      '<p class="small muted">' +
+      (phone.directory ? "Regional hardware record" : "U.S. model") +
+      (phone.storage ? " · " + phone.storage + " GB" : "") +
+      (phone.msrp
+        ? " · " + money(phone.msrp) + " at launch"
+        : " · Launch price unavailable") +
+      "</p></div>" +
       '<div class="duo"><section class="panel"><h2>Buy now or wait?</h2><p>' +
       (t
         ? t.buy
@@ -118,7 +118,7 @@ export function prices(root, { catalog, market, live }) {
           "</tbody></table>"
         : '<p class="muted">No historical observations for this condition.</p>') +
       "</section>" +
-      '<section class="panel"><h2>Price alert</h2><p>Save a target on this device. Subscribe with a feed reader for alerts while the site is closed.</p><form id="watch" class="stack">' +
+      '<section class="panel"><h2>Price alert</h2><p>Save a target on this device. U.S. buying-guide models also support RSS notifications through a feed reader.</p><form id="watch" class="stack">' +
       select("Alert at or below", "target", targets, 500) +
       '<button class="primary">Save alert</button></form><div aria-live="polite">' +
       e(feedback) +
@@ -143,9 +143,12 @@ export function prices(root, { catalog, market, live }) {
             money(a.target) +
             "<br>" +
             (hit ? "Target reached. " : "Watching. ") +
-            '<a href="' +
-            feed(a.id, a.condition, a.target) +
-            '">RSS feed</a> · <button data-remove="' +
+            (p.directory
+              ? "On-device alert only. "
+              : '<a href="' +
+                feed(a.id, a.condition, a.target) +
+                '">RSS feed</a> · ') +
+            '<button data-remove="' +
             i +
             '" class="inline">Remove</button></div>'
           );

@@ -90,7 +90,9 @@
     "gaming": "Adaptive display up to 120 Hz. Individual titles may impose lower frame-rate limits.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
     "notes": "A compact option for monitor-based DeX. On a used unit, check battery condition and remaining support.",
-    "supportYears": 5
+    "supportYears": 5,
+    "telephoto": true,
+    "wireless": true
   },
   {
     "id": "galaxy-s25",
@@ -113,7 +115,9 @@
     "gaming": "Adaptive display up to 120 Hz. No sustained game-specific measurements in this catalog.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
     "notes": "Supports wired or wireless DeX with a compatible monitor. The legacy DeX for PC app is unsupported.",
-    "supportYears": 7
+    "supportYears": 7,
+    "telephoto": true,
+    "wireless": true
   },
   {
     "id": "galaxy-s26",
@@ -136,7 +140,9 @@
     "gaming": "120 Hz display and U.S. Snapdragon chipset. Game-specific sustained frame rates are unverified.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
     "notes": "Starts at 256 GB. Compare like-for-like storage and include the cost of a DeX cable if needed.",
-    "supportYears": 7
+    "supportYears": 7,
+    "telephoto": true,
+    "wireless": true
   },
   {
     "id": "pixel-9",
@@ -160,7 +166,9 @@
     "gaming": "Adaptive display up to 120 Hz. Sustained frame rates for individual games are unverified.",
     "emulation": "Title-level results unverified. Match the game, emulator build, resolution and renderer to the phone before buying.",
     "notes": "Shares the Tensor G4 generation with the Pixel 9a and 10a. A refurbished unit’s warranty, battery condition and remaining support can affect the value of a small price difference.",
-    "supportYears": 7
+    "supportYears": 7,
+    "telephoto": false,
+    "wireless": true
   },
   {
     "id": "pixel-9a",
@@ -184,7 +192,9 @@
     "gaming": "120 Hz screen. No measured frame rate for individual games in this catalog.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
     "notes": "Shares the Pixel 10a’s processor. A price difference matters more when you already own a 9a.",
-    "supportYears": 7
+    "supportYears": 7,
+    "telephoto": false,
+    "wireless": true
   },
   {
     "id": "pixel-10a",
@@ -208,7 +218,9 @@
     "gaming": "Shares its processor with the 9a. A newer model number alone does not establish higher game performance.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
     "notes": "Adds faster wired charging and a brighter display over the 9a. Both use Tensor G4.",
-    "supportYears": 7
+    "supportYears": 7,
+    "telephoto": false,
+    "wireless": true
   },
   {
     "id": "pixel-11",
@@ -223,16 +235,19 @@
     "battery": "4,985 mAh typical capacity",
     "dex": false,
     "support": "Seven years of OS and security updates from first U.S. Google Store availability.",
-    "release": "2026-08-25",
+    "release": "2026-08-20",
     "sources": [
       "https://blog.google/products-and-platforms/devices/pixel/buy-pixel-11-phones-pixel-5-watch/",
       "https://support.google.com/pixelphone/answer/7158570?hl=en",
-      "https://support.google.com/pixelphone/answer/4457705?hl=en"
+      "https://support.google.com/pixelphone/answer/4457705?hl=en",
+      "https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/"
     ],
     "gaming": "120 Hz screen and Tensor G6. Sustained frame rates are unverified.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
     "notes": "Starts at 256 GB in the U.S. Compare with a 256 GB alternative if that capacity is essential.",
-    "supportYears": 7
+    "supportYears": 7,
+    "telephoto": true,
+    "wireless": true
   },
   {
     "id": "iphone-13",
@@ -256,7 +271,9 @@
     ],
     "gaming": "Four-core GPU. Verify the game’s current minimum iPhone and iOS version.",
     "emulation": "Title-level results unverified. Check that your emulator and game support this iPhone and iOS version.",
-    "notes": "Unactivated U.S. launch reference adds back the $30 carrier activation discount in Apple’s $799 announcement. Uses Lightning."
+    "notes": "Unactivated U.S. launch reference adds back the $30 carrier activation discount in Apple’s $799 announcement. Uses Lightning.",
+    "telephoto": false,
+    "wireless": true
   },
   {
     "id": "iphone-16e",
@@ -280,7 +297,9 @@
     ],
     "gaming": "Four-core GPU with hardware ray tracing. Sustained frame rates are unverified.",
     "emulation": "Title-level results unverified. Check that your emulator and game support this iPhone and iOS version.",
-    "notes": "One rear camera and Qi charging. Compare the 256 GB version before choosing it over a 17e."
+    "notes": "One rear camera and Qi charging. Compare the 256 GB version before choosing it over a 17e.",
+    "telephoto": false,
+    "wireless": true
   },
   {
     "id": "iphone-17e",
@@ -304,7 +323,9 @@
     ],
     "gaming": "Four-core GPU with hardware ray tracing. Sustained game measurements are unavailable.",
     "emulation": "Title-level results unverified. Check that your emulator and game support this iPhone and iOS version.",
-    "notes": "Includes MagSafe and 256 GB at entry level. Its single rear camera lacks the iPhone 17’s ultrawide view."
+    "notes": "Includes MagSafe and 256 GB at entry level. Its single rear camera lacks the iPhone 17’s ultrawide view.",
+    "telephoto": false,
+    "wireless": true
   },
   {
     "id": "iphone-17",
@@ -327,7 +348,9 @@
     ],
     "gaming": "Five-core GPU and adaptive display up to 120 Hz. Individual games may run at lower frame rates.",
     "emulation": "Title-level results unverified. Check that your emulator and game support this iPhone and iOS version.",
-    "notes": "Unactivated U.S. launch reference adds back the $30 connectivity discount in Apple’s $799 announcement. Includes an ultrawide camera."
+    "notes": "Unactivated U.S. launch reference adds back the $30 connectivity discount in Apple’s $799 announcement. Includes an ultrawide camera.",
+    "telephoto": false,
+    "wireless": true
   },
   {
     "id": "iphone-18-pro",
@@ -350,6 +373,8 @@
     ],
     "gaming": "A20 Pro and adaptive display up to 120 Hz. Frame rates for particular titles are unverified.",
     "emulation": "Title-level results unverified. Check that your emulator and game support this iPhone and iOS version.",
-    "notes": "The U.S. eSIM model has a dedicated telephoto camera. Check whether your regular photos actually need that reach."
+    "notes": "The U.S. eSIM model has a dedicated telephoto camera. Check whether your regular photos actually need that reach.",
+    "telephoto": true,
+    "wireless": true
   }
 ]
