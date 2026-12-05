@@ -20,7 +20,7 @@ The licensed daily adapter accepts a merchant's explicitly authorized HTTPS JSON
 
 Approved eBay Partner Network accounts may set EBAY_CAMPAIGN_ID for labeled U.S. search referrals. Amazon requires enrollment and written agreement for a price-tracking site. After both, map manufacturer-verified exact ASINs in data/retail.json and set AMAZON_TAG and AMAZON_TRACKER_PERMISSION=yes. Amazon prices are excluded. No commission enters a score.
 
-For AdSense, first obtain approval, publish a Google-certified CMP, and place its official site-specific bootstrap in config/google-cmp.html. Set ADSENSE_CLIENT and GOOGLE_CMP_PUBLISHED=yes. The app waits for the CMP's TCF consent for Google and local storage before loading ads. Add the CMP provider's official privacy-options entry point for regional revocation before activation. The build produces ads.txt for the approved publisher. No ad requests are made in the launch configuration.
+For AdSense, first obtain approval, publish a Google-certified CMP, and place its official site-specific bootstrap in config/google-cmp.html. Set ADSENSE_CLIENT and GOOGLE_CMP_PUBLISHED=yes. The app waits for the CMP's TCF consent for Google and local storage before loading ads. The footer exposes the Google CMP revocation control when advertising is configured. The build produces ads.txt for the approved publisher. No ad requests are made in the launch configuration.
 
 ## Measurement and owner access
 

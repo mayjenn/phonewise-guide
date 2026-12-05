@@ -20,7 +20,8 @@
     ],
     "gaming": "The screen can refresh 90 times per second. Sustained game frame rates are unverified.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
-    "notes": "A 90 Hz display for an entry-level price. Check the U.S. model when buying used."
+    "notes": "A 90 Hz display for an entry-level price. Check the U.S. model when buying used.",
+    "supportYears": 6
   },
   {
     "id": "galaxy-a36-5g",
@@ -42,7 +43,8 @@
     ],
     "gaming": "120 Hz display and vapor chamber. Game-specific performance is unverified.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
-    "notes": "The A36 adds a 120 Hz display and IP67 rating over the A16. Both have a 5,000 mAh typical battery."
+    "notes": "The A36 adds a 120 Hz display and IP67 rating over the A16. Both have a 5,000 mAh typical battery.",
+    "supportYears": 6
   },
   {
     "id": "galaxy-a56-5g",
@@ -64,7 +66,8 @@
     ],
     "gaming": "120 Hz display and vapor chamber. Sustained frame rates are unverified.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
-    "notes": "Shares the A36’s screen size, refresh rate and rated support term. Compare camera needs before paying extra."
+    "notes": "Shares the A36’s screen size, refresh rate and rated support term. Compare camera needs before paying extra.",
+    "supportYears": 6
   },
   {
     "id": "galaxy-s23",
@@ -86,7 +89,8 @@
     ],
     "gaming": "Adaptive display up to 120 Hz. Individual titles may impose lower frame-rate limits.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
-    "notes": "A compact option for monitor-based DeX. On a used unit, check battery condition and remaining support."
+    "notes": "A compact option for monitor-based DeX. On a used unit, check battery condition and remaining support.",
+    "supportYears": 5
   },
   {
     "id": "galaxy-s25",
@@ -108,7 +112,8 @@
     ],
     "gaming": "Adaptive display up to 120 Hz. No sustained game-specific measurements in this catalog.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
-    "notes": "Supports wired or wireless DeX with a compatible monitor. The legacy DeX for PC app is unsupported."
+    "notes": "Supports wired or wireless DeX with a compatible monitor. The legacy DeX for PC app is unsupported.",
+    "supportYears": 7
   },
   {
     "id": "galaxy-s26",
@@ -130,7 +135,8 @@
     ],
     "gaming": "120 Hz display and U.S. Snapdragon chipset. Game-specific sustained frame rates are unverified.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
-    "notes": "Starts at 256 GB. Compare like-for-like storage and include the cost of a DeX cable if needed."
+    "notes": "Starts at 256 GB. Compare like-for-like storage and include the cost of a DeX cable if needed.",
+    "supportYears": 7
   },
   {
     "id": "pixel-9",
@@ -153,7 +159,8 @@
     ],
     "gaming": "Adaptive display up to 120 Hz. Sustained frame rates for individual games are unverified.",
     "emulation": "Title-level results unverified. Match the game, emulator build, resolution and renderer to the phone before buying.",
-    "notes": "Shares the Tensor G4 generation with the Pixel 9a and 10a. A refurbished unit’s warranty, battery condition and remaining support can affect the value of a small price difference."
+    "notes": "Shares the Tensor G4 generation with the Pixel 9a and 10a. A refurbished unit’s warranty, battery condition and remaining support can affect the value of a small price difference.",
+    "supportYears": 7
   },
   {
     "id": "pixel-9a",
@@ -176,7 +183,8 @@
     ],
     "gaming": "120 Hz screen. No measured frame rate for individual games in this catalog.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
-    "notes": "Shares the Pixel 10a’s processor. A price difference matters more when you already own a 9a."
+    "notes": "Shares the Pixel 10a’s processor. A price difference matters more when you already own a 9a.",
+    "supportYears": 7
   },
   {
     "id": "pixel-10a",
@@ -199,7 +207,8 @@
     ],
     "gaming": "Shares its processor with the 9a. A newer model number alone does not establish higher game performance.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
-    "notes": "Adds faster wired charging and a brighter display over the 9a. Both use Tensor G4."
+    "notes": "Adds faster wired charging and a brighter display over the 9a. Both use Tensor G4.",
+    "supportYears": 7
   },
   {
     "id": "pixel-11",
@@ -222,7 +231,8 @@
     ],
     "gaming": "120 Hz screen and Tensor G6. Sustained frame rates are unverified.",
     "emulation": "Title-level results unverified. Check the emulator version, renderer, game and resolution before buying.",
-    "notes": "Starts at 256 GB in the U.S. Compare with a 256 GB alternative if that capacity is essential."
+    "notes": "Starts at 256 GB in the U.S. Compare with a 256 GB alternative if that capacity is essential.",
+    "supportYears": 7
   },
   {
     "id": "iphone-13",

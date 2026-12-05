@@ -2,7 +2,7 @@ name: Publish approved videos
 on:
   workflow_dispatch:
   schedule:
-    - cron: '13 16 * * 3'
+    - cron: "13 16 * * 3"
 permissions:
   contents: write
 concurrency:
@@ -30,4 +30,3 @@ jobs:
           git config user.email github-actions[bot]@users.noreply.github.com
           if [ -f media/published.json ]; then git add media/published.json; fi
           if ! git diff --cached --quiet; then git commit -m "Record YouTube publishing progress"; git push; fi
-
