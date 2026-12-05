@@ -1,0 +1,20 @@
+[
+  {
+    "id": "pixel-10a",
+    "condition": "new",
+    "date": "2026-12-05",
+    "price": 549.0
+  },
+  {
+    "id": "pixel-11",
+    "condition": "new",
+    "date": "2026-12-05",
+    "price": 699.0
+  },
+  {
+    "id": "pixel-9",
+    "condition": "refurbished",
+    "date": "2026-12-05",
+    "price": 499.0
+  }
+]

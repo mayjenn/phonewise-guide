@@ -1,0 +1,14 @@
+{
+  "devDependencies": {
+    "playwright-core": "1.65.2",
+    "wrangler": "4.171.0"
+  },
+  "name": "phonewise-guide",
+  "private": "true",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/feeds.mjs && node scripts/finish-build.mjs && node scripts/audit.mjs",
+    "test": "node --test scripts/engine.test.mjs",
+    "browser": "node scripts/browser.mjs"
+  }
+}

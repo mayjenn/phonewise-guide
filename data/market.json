@@ -1,0 +1,37 @@
+{
+  "history": [
+    {
+      "price": 699,
+      "id": "iphone-17e",
+      "date": "2026-12-05",
+      "condition": "new"
+    },
+    {
+      "price": 929,
+      "id": "iphone-17",
+      "date": "2026-12-05",
+      "condition": "new"
+    }
+  ],
+  "checked": "2026-12-05T01:23:00Z",
+  "offers": [
+    {
+      "condition": "new",
+      "origin": "editorial",
+      "id": "iphone-17e",
+      "url": "https://www.apple.com/shop/buy-iphone/iphone-17e/6.1-inch-display-256gb-black-unlocked",
+      "price": 699,
+      "seen": "2026-12-05T01:23:00Z",
+      "seller": "Apple Store"
+    },
+    {
+      "condition": "new",
+      "origin": "editorial",
+      "id": "iphone-17",
+      "url": "https://www.apple.com/shop/buy-iphone/iphone-17/6.3-inch-display-256gb-black-unlocked",
+      "price": 929,
+      "seen": "2026-12-05T01:23:00Z",
+      "seller": "Apple Store"
+    }
+  ]
+}

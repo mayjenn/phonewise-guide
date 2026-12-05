@@ -1,0 +1,9 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+const {catalog,market}=JSON.parse(fs.readFileSync('dist/data.json'));
+assert.equal(new Set(catalog.map(p=>p.id)).size,catalog.length);assert(catalog.length>=8);
+for(const p of catalog){assert.match(p.id,/^[a-z0-9-]+$/);assert(p.sources.length>=2 && p.sources.every(u=>new URL(u).protocol==='https:'));assert(p.msrp>0&&p.storage>0&&p.release);}
+for(const o of market.offers){assert(catalog.some(p=>p.id===o.id));assert(o.price>0);assert.equal(new URL(o.url).protocol,'https:')}
+let count=0;for(const file of fs.readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html'))){const html=fs.readFileSync(path.join('dist',file),'utf8');assert.match(html,/<h1[ >]/);
+ for(const match of html.matchAll(/(?:href|src)="(\/[^"?#]*)[^"]*"/g)){const target=path.join('dist',decodeURI(match[1]));assert(fs.existsSync(target),file+' links to missing '+match[1]);}count++;}
+console.log('Validated '+catalog.length+' models, '+count+' pages and their internal links.');
+

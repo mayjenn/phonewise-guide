@@ -1,0 +1,285 @@
+{
+  "checked": "2026-12-05T01:42:53.885Z",
+  "checks": {
+    "https://www.samsung.com/us/support/answer/ANS10001972/": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.samsung.com/us/support/mobile/phones/?modelCode=SM-A166UZAAXAA": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-galaxy-a16-5g-galaxy-fit3-now-available-in-us/": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-new-galaxy-s23-series-take-passions-further-designed-premium-experience-today-beyond-unpacked-2023/": {
+      "at": "2026-12-05T01:42:53.885Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-galaxy-s25-series-sets-standard-of-ai-phone-true-ai-companion-unpacked2025/": {
+      "at": "2026-12-05T01:42:53.885Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-new-galaxy-a56-a36-a26-5g-marks-step-forward-with-ai-for-everyone/": {
+      "at": "2026-12-05T01:42:53.885Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/": {
+      "at": "2026-12-05T01:42:53.885Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/google-pixel-9-pro-xl/": {
+      "at": "2026-12-05T01:42:53.885Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.google.com/pixelphone/answer/7158570?hl=en": {
+      "at": "2026-12-05T01:42:53.885Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.google.com/pixelphone/answer/4457705?hl=en": {
+      "at": "2026-12-05T01:42:53.885Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/google-pixel-9a/": {
+      "at": "2026-12-05T01:42:53.885Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10a/": {
+      "at": "2026-12-05T01:42:53.885Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111872": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/buy-pixel-11-phones-pixel-5-watch/": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/100100": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.phonearena.com/reviews/apple-iphone-13-review_id5255": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2025/02/apple-debuts-iphone-16e-a-powerful-new-member-of-the-iphone-16-family/": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.phonearena.com/reviews/iphone-17-vs-iphone-16e_id7219": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/122208": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2026/03/apple-introduces-iphone-17e/": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.phonearena.com/reviews/apple-iphone-17e-review_id7908": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://www.apple.com/iphone-17e/specs/": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2025/09/apple-debuts-iphone-17/": {
+      "at": "2026-12-05T01:41:36.660Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/125089": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/iphone-18-pro/specs/": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-ie/104999": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/108794": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/shop/refurbished/about": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/108429": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.phonearena.com/howdowerate/battery.md": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://dolphin-emu.org/docs/guides/performance-guide/": {
+      "at": "2026-12-05T01:42:51.248Z",
+      "status": 200,
+      "method": "GET"
+    }
+  },
+  "broken": 0,
+  "unconfirmed": 4,
+  "specReviewDue": [],
+  "releaseCandidates": [
+    {
+      "title": "Samsung Galaxy and Match Group Invite You to Reconsider Your Type at &#8216;Switch Island&#8217;",
+      "url": "https://news.samsung.com/us/samsung-galaxy-match-group-invite-reconsider-type-switch-island/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Inside Switch Island, Samsung Galaxy and Match Group Put a New Spin on Meeting IRL",
+      "url": "https://news.samsung.com/us/inside-switch-island-samsung-galaxy-match-group-put-a-new-spin-on-meeting-irl/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Voices of Galaxy: Meet the Physician from Mexico Whose Galaxy Watch Helped Guide His Mother’s Care",
+      "url": "https://news.samsung.com/us/samsung-voices-galaxy-meet-physician-mexico-whose-galaxy-watch-helped-guide-mothers-care/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "7 can’t-miss updates from our Pixel 11 launch",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/pixel-11-features/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Here’s your first look at the newest Pixel devices.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/new-pixel-devices-2026/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "The Pixel 11 series: Your most personal Pixel yet",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Keep tabs on your valuables with Google Pixel Tag",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-tag/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Pixel Watch 5: Proactive assistance and advanced health tracking on your wrist",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/pixel-watch-5/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Track subtle changes in your body with Health Guardian features on Pixel and Fitbit",
+      "url": "https://blog.google/products-and-platforms/products/google-health/pixel-watch-health-guardian/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "How your Pixel Watch steps in if you stop breathing",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/pixel-watch-breathing-emergency-detection/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Here’s what’s new with Pixel Buds Pro 2 and Pixel Buds 2a.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-buds-mbg-2026/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "New accessories for Pixel 11 phones are here.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/new-pixelsnap-accessories-cases-ring-stand/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Here are 3 ways your Pixel just got even more helpful.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/pixel-11-helpful-updates-features/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Get updates while your Pixel 11 Pro is face down with HiLight.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/pixel-11-pro-hilight/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Stay present while taking pictures with Magic Capture on Pixel 11.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/pixel-11-magic-capture/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Get closer to the game with Gemini and Pixel",
+      "url": "https://blog.google/products-and-platforms/products/gemini/google-gemini-pixel-football-club-partnerships/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Here's how to use sign-to-text translation on Pixel 11.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/american-sign-language-sign-to-text-pixel-11/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "You can officially buy the Pixel 11 phones and Pixel Watch 5.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/buy-pixel-11-phones-pixel-5-watch/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "September Pixel Drop: New Pixel VIP updates, Pixel Watch features, and more",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/september-2026-pixel-drop/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Making your Pixel devices last longer through design, repair, and reuse",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/international-repair-day-2026/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Get step-by-step workout guidance on your Pixel Watch.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/step-by-step-workouts-watch/",
+      "found": "2026-12-05"
+    },
+    {
+      "title": "Pixel 10 with Gemini Intelligence, custom widgets, and more in our November Pixel Drop",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/november-2026-pixel-drop/",
+      "found": "2026-12-05"
+    }
+  ]
+}

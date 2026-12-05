@@ -1,0 +1,49 @@
+# U.S. phone buying research
+
+Reviewed December 4, 2026. The launch catalog covers U.S. models and prices in USD. Its reference prices describe the base storage configuration at release. An iPhone 13 or 17 reference adds back Apple's conditional $30 carrier discount to show the unactivated launch price. A missing current offer means the delivered purchase price is unknown.
+
+## What existing tools do well
+
+| Service | Observed capability | Decision to test |
+| --- | --- | --- |
+| PhoneArena | Compares specifications side by side and publishes battery results for separate workloads. | Ask which constraint rules out the cheaper phone. Keep battery capacity, manufacturer video playback and measured game runtime in separate fields. [Comparison](https://www.phonearena.com/phones/compare) · [Battery test method](https://www.phonearena.com/howdowerate/battery.md) |
+| Swappa | Publishes used listing and sale price information broken out by model, storage and carrier. | Show the delivered cost for an exact configuration. Add repair and warranty questions when a refurbished unit competes with a used unit. [Swappa price page](https://swappa.com/prices/apple-iphone-16e) |
+| Apple | Its pre-owned buying guidance explains Activation Lock, repair history, condition and battery health. | Help shoppers use that inspection to decide the largest worthwhile price premium for a refurbished unit. [Apple pre-owned buyer guidance](https://support.apple.com/en-ie/104999) |
+
+These are observations from public product pages. A third party's published benchmarks and marketplace prices require their own reuse rights before ingestion.
+
+## Questions worth testing
+
+Public questions establish that individual shoppers face these decisions. Search frequency, acquisition cost, ad yield and purchase conversion remain unmeasured. Use actual Search Console queries after verification to refine these hypotheses.
+
+| Question | Evidence of intent | First answer to publish |
+| --- | --- | --- |
+| Is a Pixel 10a worth the difference over a 9a? | Buyers describe owning one model, buying either model, or receiving a carrier discount that reverses the usual price order. [Buyer comparing effective prices](https://www.reddit.com/r/GooglePixel/comments/1rn4x5o/pixel_10a_cheaper_than_9a_should_i_buy_it/) · [Owner describing an upgrade](https://www.reddit.com/r/GooglePixel/comments/1rlpgcc/upgraded_9a_to_10a/) | Compare the shared processor, remaining support, charging and actual additional cost. Give an existing 9a owner a keep option. |
+| Can this phone run my emulator? | An individual buyer explicitly asks what a prospective phone can emulate. [Buyer question](https://www.reddit.com/r/EmulationOnAndroid/comments/1syy7em/i_need_to_buy_a_new_phone_what_can_this_emulate/) | Explain how to match title, version, graphics backend and settings before treating any demonstration as evidence. |
+| Which Galaxy can replace a computer at my monitor? | Samsung devotes a support article to the different wired, wireless and PC configurations. This establishes an information need, with audience size yet to measure. [Samsung DeX compatibility](https://www.samsung.com/us/support/answer/ANS10001972/) | Compare the S23 and S25 support windows and adapter costs. Specify which A-series models lack DeX. |
+| How much should I pay for refurbished over used? | Apple documents different battery and refurbishment checks for shoppers, and Swappa shoppers can compare units across prices and capacities. [Apple refurbished terms](https://www.apple.com/shop/refurbished/about) · [Swappa model prices](https://swappa.com/prices/apple-iphone-16e) | Work out the difference after shipping and a model-specific battery quote. |
+
+For U.S. trend research, compare each family's topic with its model-specific query and inspect related searches. Google Trends scales its index to relative popularity. A low-volume query can appear as zero. Count Google Search impressions and clicks separately once the site has a verified Search Console property. [Google Trends methodology](https://support.google.com/trends/answer/4365533) · [Search Console metrics](https://support.google.com/webmasters/answer/7042828)
+
+## Data sourcing and monetization
+
+| Program or source | Fit and activation dependency |
+| --- | --- |
+| Amazon Associates U.S. | The Participation Requirements, item (y), require Amazon's agreement for a site with price tracking or alerting. Enrollment and a tracking ID alone do not meet that condition. Keep Amazon monetization inactive until the owner obtains agreement for this site. If approved, use Special Links for verified exact products. Separately license price display and comply with the API terms. Amazon's Creators API recommends a one-hour offer cache. Archive and forecast using data with explicit historical rights. [Program policies](https://affiliate-program.amazon.com/help/operating/policies) · [Special Link requirements](https://affiliate-program.amazon.com/help/operating/linking/) · [Creators API cache rules](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/best-programming-practices) |
+| eBay Partner Network | Apply with the actual business model. eBay reviews production Buy API access separately. An approved Browse integration supplies the campaign ID in the request context and displays the returned affiliate URL. The API license limits the age of displayed listings to six hours, requires visual separation and requires removal once information becomes unavailable. Scope history, alerts and comparison rights with eBay before ingesting its listings. [Production access](https://developer.ebay.com/api-docs/buy/buy-requirements.html) · [Browse guide](https://developer.ebay.com/api-docs/buy/static/api-browse.html) · [API license](https://developer.ebay.com/join/api-license-agreement) |
+| Swappa | Its affiliate agreement describes a partnership for referrals to the used-device marketplace. Ask for current enrollment availability, allowed promotional properties, link formats and explicit rights for any proposed data feed. A referral relationship alone grants no general license to reproduce the model price tables. [Swappa Affiliate Agreement](https://static.swappa.com/static/legal/Swappa.Affiliate.Agreement.pdf) |
+| Best Buy Creator | Best Buy uses Impact-tracked links for accepted creators. The FAQ requires an eligible individual age 18 or older with a connected social channel and excludes businesses from this creator route. Check owner eligibility, product-category payouts and distribution terms before activating. [Best Buy eligibility and terms](https://www.bestbuy.com/site/best-buy-affiliate-program/creator-program-faqs/pcmcat1741639882344.c?id=pcmcat1741639882344) |
+| AdSense | Site approval and a publisher ID precede ad serving. In the EEA, UK and Switzerland, Google's certified consent requirements apply. Its European regulations message is a certified option. Keep the local privacy preference and the live CMP's consent status distinct. [Google publisher CMP requirements](https://support.google.com/adsense/answer/13554116) |
+| Wikidata | Structured facts are available under CC0. Use candidate records to discover newly released models and verify the regional variant, specifications and support dates against the manufacturer before publication. [Data access](https://www.wikidata.org/wiki/Wikidata:Data_access) · [Licensing](https://www.wikidata.org/wiki/Wikidata:Licensing) |
+
+Show an affiliate disclosure next to commercial links. Publish the applicable Amazon identification statement after authorization. Include disclosures in video content when discussing a product with a material connection. Keep confirmed merchant payouts separate from estimates in reporting. [FTC endorsement guidance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) · [Amazon Associates agreement](https://affiliate-program.amazon.com/help/operating/agreement)
+
+## Editorial experiment
+
+Measure the 90 days from public launch with functioning measurement. The first cohort covers Pixel upgrade value, used-versus-refurbished cost, and DeX eligibility. Each page should answer a specific question and cite its evidence. Performance claims require reproducible measurements. Google's review guidance favors original analysis and documented evidence. [Google Search review guidance](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews)
+
+- **Days 1–30.** Check indexing and event delivery. Track search impressions and clicks for each intent, visitors starting and finishing the finder, and outbound clicks from results. Separate owner visits and automated tests from demand. Record missing metrics as unavailable.
+- **Days 31–60.** Use the most frequent relevant Search Console questions to improve one specific guide. If the most-viewed page has few finder starts, make its next action relevant to that query. Keep a dated change log and retain an unchanged comparison page when practical.
+- **Days 61–90.** Compare matched 28-day windows by landing page and acquisition source. Report denominators for click-through and questionnaire completion. Report actual affiliate and ad earnings in dollars, plus the share of requests with eligible live offers. Search impressions can increase as indexing matures, so a traffic change alone does not establish that an edit caused the change.
+
+Use channel-profile links for videos. Generate original scripts and visuals based on verified facts and illustrative calculations. YouTube's November 2026 revision lifted the earlier automatic private-only upload restriction for unverified API projects. Channel OAuth approval, privacy settings and default quotas still apply. [YouTube API revision history](https://developers.google.com/youtube/data/revision_history) · [YouTube quotas](https://developers.google.com/youtube/data/guides/quota_and_compliance_audits)

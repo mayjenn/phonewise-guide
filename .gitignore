@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env*
+.dev.vars*
+.wrangler/
+.qa/
+reports/
+*.pem
+*.key
+__pycache__/
+media/.work/
+media/.venv/
+
+!data/owner-public.pem

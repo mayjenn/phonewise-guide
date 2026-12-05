@@ -1,0 +1,14 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/data.json
+  Cache-Control: public, max-age=60, must-revalidate
+/feeds/*
+  Cache-Control: public, max-age=300, must-revalidate
+/dashboard/*
+  X-Robots-Tag: noindex, nofollow
+/latest-report.json
+  Cache-Control: no-store
+

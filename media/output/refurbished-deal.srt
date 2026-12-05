@@ -1,0 +1,183 @@
+1
+00:00:00,000 --> 00:00:03,404
+Two refurbished phones have the same model name.
+
+2
+00:00:03,524 --> 00:00:06,828
+One listing says two hundred forty dollars.
+
+3
+00:00:06,948 --> 00:00:09,782
+The other says two hundred eighty five.
+
+4
+00:00:09,902 --> 00:00:15,975
+Before picking the cheaper one, let's turn those prices into a decision you could actually use.
+
+5
+00:00:16,095 --> 00:00:18,814
+The numbers here are a worked example.
+
+6
+00:00:18,934 --> 00:00:25,398
+For a real purchase, keep the two seller pages open and write down the terms beside each price.
+
+7
+00:00:25,518 --> 00:00:29,566
+Start by copying the model number and storage capacity.
+
+8
+00:00:29,686 --> 00:00:34,735
+Two phones with the same family name can have different storage or regional variants.
+
+9
+00:00:34,855 --> 00:00:41,168
+Check your carrier's compatibility tool for that device and ask the seller to confirm its lock status.
+
+10
+00:00:41,288 --> 00:00:46,507
+On a preowned iPhone, Apple also recommends checking Activation Lock.
+
+11
+00:00:46,627 --> 00:00:50,890
+If the phone is locked to someone else's account, walk away.
+
+12
+00:00:51,010 --> 00:00:54,849
+A low price cannot fix an account you cannot access.
+
+13
+00:00:54,969 --> 00:00:58,828
+Next, separate appearance from battery condition.
+
+14
+00:00:58,948 --> 00:01:01,792
+A photo can show a scratched frame.
+
+15
+00:01:01,912 --> 00:01:06,471
+It cannot tell you whether the phone lasts through a full day of your routine.
+
+16
+00:01:06,591 --> 00:01:11,924
+Look for a written battery capacity guarantee and the remedy if the device falls short.
+
+17
+00:01:12,044 --> 00:01:17,558
+If available on the iPhone model, check battery health and Parts and Service History.
+
+18
+00:01:17,678 --> 00:01:22,791
+Ask for the actual device information when the listing only shows stock pictures.
+
+19
+00:01:22,911 --> 00:01:25,750
+Now calculate what leaves your account.
+
+20
+00:01:25,870 --> 00:01:33,113
+In our example, listing A adds fifteen dollars for shipping, bringing the total to two hundred fifty five.
+
+21
+00:01:33,233 --> 00:01:38,187
+Listing B includes shipping, for a total of two hundred eighty five.
+
+22
+00:01:38,307 --> 00:01:42,466
+Our example uses zero tax to keep the arithmetic easy.
+
+23
+00:01:42,586 --> 00:01:46,120
+Use the actual checkout tax in your comparison.
+
+24
+00:01:46,240 --> 00:01:48,894
+The difference is now thirty dollars.
+
+25
+00:01:49,014 --> 00:01:53,967
+That's the amount of extra cost listing A can absorb before the two offers tie.
+
+26
+00:01:54,087 --> 00:01:59,675
+Suppose A has no battery guarantee and you obtain a seventy five dollar battery quote.
+
+27
+00:01:59,795 --> 00:02:04,904
+If A needs that repair, the total rises to three hundred thirty dollars.
+
+28
+00:02:05,024 --> 00:02:12,442
+Under this scenario, B would save forty five dollars, assuming its promised battery condition meets your needs.
+
+29
+00:02:12,562 --> 00:02:16,981
+If A's battery is healthy, A still saves thirty dollars.
+
+30
+00:02:17,101 --> 00:02:19,130
+Both outcomes matter.
+
+31
+00:02:19,250 --> 00:02:24,669
+A listing that withholds the battery condition makes it harder to know which outcome applies.
+
+32
+00:02:24,789 --> 00:02:27,313
+Ask for evidence before you pay.
+
+33
+00:02:27,433 --> 00:02:31,346
+Look up security support for the exact model and region.
+
+34
+00:02:31,466 --> 00:02:36,415
+A phone that fits your budget today might have less supported life than you expect.
+
+35
+00:02:36,535 --> 00:02:42,573
+Google measures the Pixel update window from the model's first availability on the US Google Store.
+
+36
+00:02:42,693 --> 00:02:49,537
+If your plan is to keep a phone for two years, check that your ownership period fits the documented window.
+
+37
+00:02:49,657 --> 00:02:55,140
+When the manufacturer gives no firm end date, write unknown beside that listing.
+
+38
+00:02:55,260 --> 00:03:02,653
+Finally, check when the return window starts, who pays shipping back, and whether there is a restocking fee.
+
+39
+00:03:02,773 --> 00:03:06,972
+A return policy and a warranty can cover different problems.
+
+40
+00:03:07,092 --> 00:03:09,631
+Save the terms with your receipt.
+
+41
+00:03:09,751 --> 00:03:18,809
+During that return window, test charging, calls, microphones, cameras and the features you specifically bought the phone for.
+
+42
+00:03:18,929 --> 00:03:24,007
+A test based on your own routine can surface a problem the listing never mentioned.
+
+43
+00:03:24,127 --> 00:03:32,755
+In our example, the lower priced phone wins only if it meets the same needs without enough extra expense to erase its thirty dollar advantage.
+
+44
+00:03:32,875 --> 00:03:36,654
+Your choice depends on the evidence you can get from the seller.
+
+45
+00:03:36,774 --> 00:03:41,402
+Use the channel profile link to compare phones against your needs first.
+
+46
+00:03:41,522 --> 00:03:48,085
+Then bring that shortlist back to the checkout totals, support window and return terms before you buy.
