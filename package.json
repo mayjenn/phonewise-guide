@@ -4,7 +4,7 @@
     "wrangler": "4.171.0"
   },
   "name": "phonewise-guide",
-  "private": "true",
+  "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs && node scripts/feeds.mjs && node scripts/finish-build.mjs && node scripts/audit.mjs",
