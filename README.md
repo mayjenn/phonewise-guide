@@ -18,6 +18,8 @@ The production site keeps its existing Cloudflare Pages address. To enable publi
 
 To repeat the WebKit mobile check, install the test browser with `node node_modules/playwright-core/cli.js install webkit` and run `npm run browser` with `QA_ENGINE=webkit`. The default Chromium run exercises mobile touch events and the desktop controls. The showroom also keeps the phone bench available when a browser cannot render the 3D room.
 
+The build exports the showroom shells as glTF and USDZ in meters, including closed and open foldables. The bench opens native AR Quick Look on supported Safari devices and Scene Viewer on supported Android devices. Desktop visitors can download the GLB. Both mobile links request fixed scale. The body dimensions follow the manufacturer and the modeled camera housing and button protrusions are approximate.
+
 The camera simulator uses one generated sample image at `public/assets/showroom-camera.webp` for all devices. It compares framing from the same scene. The photo does not serve as a test of image quality. The built-in ImageGen prompt was “Photorealistic vertical photograph from eye level inside a modern phone showroom, used as a sample scene for a simulated phone camera. A well-lit sage-green plant and a small textured ceramic vase sit near the exact center of a warm oak demonstration table, with readable-by-shape fine leaves, subtle grain and layered shop displays in the surrounding frame. Natural window light, realistic colors and gently contrasted shadows, entirely in focus so the subject remains interesting at a 5× crop. No people, no logos, no text, no visible camera interface or UI. 2:3 portrait framing.”
 
 ## Sources and commercial access

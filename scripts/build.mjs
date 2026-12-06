@@ -1,6 +1,7 @@
 import { priceBlock, shoppingNotes } from "../public/price-summary.mjs";
 import { loadCatalog } from "./catalog.mjs";
 import { shopPage } from "./shop-page.mjs";
+import { buildAR } from "./ar-assets.mjs";
 import { models as showroomModels } from "../public/shop/models.mjs";
 import { build as bundle } from "esbuild";
 import { license } from "../public/directory.mjs";
@@ -85,14 +86,17 @@ if (fs.existsSync(out)) {
 }
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync("public", out, { recursive: true });
-await bundle({
-  entryPoints: ["scripts/shop-room.mjs"],
-  bundle: true,
-  minify: true,
-  format: "esm",
-  outfile: "dist/shop/room.bundle.mjs",
-  legalComments: "linked",
-});
+await Promise.all([
+  buildAR(showroomModels, path.join(out, "shop", "ar")),
+  bundle({
+    entryPoints: ["scripts/shop-room.mjs"],
+    bundle: true,
+    minify: true,
+    format: "esm",
+    outfile: "dist/shop/room.bundle.mjs",
+    legalComments: "linked",
+  }),
+]);
 fs.copyFileSync("node_modules/three/LICENSE", "dist/shop/three-license.txt");
 function file(p, s) {
   const dest = path.join(out, p);

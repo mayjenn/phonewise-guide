@@ -14,6 +14,20 @@ for (const model of models) {
     ),
   );
   assert.equal(new URL(model.source).protocol, "https:");
+  for (const suffix of model.fold ? ["", "-open"] : [""]) {
+    const file = model.id + suffix;
+    assert.equal(
+      fs
+        .readFileSync("dist/shop/ar/android/" + file + ".glb")
+        .subarray(0, 4)
+        .toString(),
+      "glTF",
+    );
+    assert.equal(
+      fs.readFileSync("dist/shop/ar/ios/" + file + ".usdz").readUInt32LE(0),
+      0x04034b50,
+    );
+  }
 }
 assert(fs.existsSync("dist/assets/showroom-camera.webp"));
 for (const p of catalog) {

@@ -1,12 +1,14 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { models } from "../public/shop/models.mjs";
+import { buildPhone } from "./phone-object.mjs";
 const names = ["Apple", "Google", "Samsung"];
 const tones = [
   ["#d9eee1", "#255c50"],
   ["#e6efc7", "#52613a"],
   ["#e0d7f3", "#544264"],
   ["#d1e6ed", "#315264"],
+  ["#eee0d2", "#5f493a"],
 ];
 export function openRoom(host, pick) {
   const renderer = new T.WebGLRenderer({
@@ -206,6 +208,7 @@ export function openRoom(host, pick) {
           "Pixel collection",
           "Galaxy collection",
           "Book and flip phones",
+          "Motorola, OnePlus and Nothing",
         ][k],
         43,
         402,
@@ -227,10 +230,6 @@ export function openRoom(host, pick) {
     counter.add(g);
     g.position.set(x, 1.03, 0.02);
     g.rotation.x = -0.18;
-    const w = m.w * 0.002,
-      h = m.h * 0.002,
-      d = m.d * 0.002;
-    rounded(w, h, d, 0.011, m.color, 0, h / 2, 0, g);
     const screen = graphic(180, 384, (c, W, H) => {
       const [p, a] = tones[m.group];
       let grad = c.createLinearGradient(0, 0, W, H);
@@ -269,7 +268,12 @@ export function openRoom(host, pick) {
         c.fill();
       }
     });
-    picture(w * 0.97, h * 0.98, screen, 0, h / 2, d / 2 + 0.001, g);
+    const phone = buildPhone(m, {
+      screen: new T.MeshBasicMaterial({ map: screen }),
+    });
+    phone.scale.setScalar(0.002);
+    phone.position.y = m.h * 0.001;
+    g.add(phone);
     const stand = rounded(
       0.22,
       0.042,
@@ -329,16 +333,21 @@ export function openRoom(host, pick) {
       entries.forEach(({ m, i }, j) => handset(m, i, (j - 1.5) * 0.48, g));
     }
   });
-  const foldCounter = new T.Group();
-  scene.add(foldCounter);
-  foldCounter.position.set(-4.7, 0, 3.45);
-  foldCounter.rotation.y = Math.PI / 2;
-  rounded(2.18, 0.1, 0.83, 0.048, "#d9be91", 0, 0.94, 0.02, foldCounter);
-  rounded(1.82, 0.82, 0.56, 0.045, "#42606a", 0, 0.48, 0.02, foldCounter);
-  picture(2.05, 1.31, sign("Foldables", 3), 0, 2.04, -0.51, foldCounter);
-  models
-    .flatMap((m, i) => (m.fold ? [{ m, i }] : []))
-    .forEach(({ m, i }, j) => handset(m, i, (j - 1.5) * 0.48, foldCounter));
+  for (const [group, title, side, color] of [
+    [3, "Foldables", -1, "#42606a"],
+    [4, "More brands", 1, "#635047"],
+  ]) {
+    const counter = new T.Group();
+    scene.add(counter);
+    counter.position.set(side * 4.7, 0, 3.45);
+    counter.rotation.y = (-side * Math.PI) / 2;
+    rounded(2.18, 0.1, 0.83, 0.048, "#d9be91", 0, 0.94, 0.02, counter);
+    rounded(1.82, 0.82, 0.56, 0.045, color, 0, 0.48, 0.02, counter);
+    picture(2.05, 1.31, sign(title, group), 0, 2.04, -0.51, counter);
+    models
+      .flatMap((m, i) => (m.group === group ? [{ m, i }] : []))
+      .forEach(({ m, i }, j) => handset(m, i, (j - 1.5) * 0.48, counter));
+  }
   function plant(x, z) {
     mesh(
       new T.CylinderGeometry(0.25, 0.18, 0.44, 18),
@@ -491,9 +500,14 @@ export function openRoom(host, pick) {
       (b.onclick = () => {
         const k = Number(b.dataset.station);
         const rear = k >= 3 && k < 6;
-        x = k === 6 ? -3.15 : k < 0 ? 0 : ((k % 3) - 1) * (rear ? -2.65 : 2.65);
-        z = k === 6 ? 3.45 : k < 0 ? 4.6 : rear ? 5.45 : 1.55;
-        yaw = k === 6 ? Math.PI / 2 : k === -2 || rear ? Math.PI : 0;
+        const side = k === 6 ? -1 : k === 7 ? 1 : 0;
+        x = side
+          ? side * 3.15
+          : k < 0
+            ? 0
+            : ((k % 3) - 1) * (rear ? -2.65 : 2.65);
+        z = side ? 3.45 : k < 0 ? 4.6 : rear ? 5.45 : 1.55;
+        yaw = side ? (-side * Math.PI) / 2 : k === -2 || rear ? Math.PI : 0;
         pitch = k === -2 ? 0.39 : k < 0 ? -0.13 : -0.22;
         document
           .querySelectorAll("[data-station]")

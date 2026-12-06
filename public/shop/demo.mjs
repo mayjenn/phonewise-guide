@@ -1,9 +1,20 @@
-const styleByBrand = { Apple: "ios", Google: "material", Samsung: "one-ui" };
+const styleByBrand = {
+  Apple: "ios",
+  Google: "material",
+  Samsung: "one-ui",
+  OnePlus: "oxygen-os",
+  Motorola: "material",
+  Nothing: "nothing-os",
+};
+const groupedShade = (model) =>
+  ["Google", "Motorola", "Nothing"].includes(model.brand);
 export const guides = {
   Apple:
     "https://support.apple.com/guide/iphone/use-and-customize-control-center-iph59095ec58/ios",
   Google: "https://support.google.com/pixelphone/answer/6111329",
   Samsung: "https://www.samsung.com/us/support/answer/ANS10004612/",
+  OnePlus: "https://www.oneplus.com/us/13/specs",
+  Nothing: "https://support.nothing.tech/hc/en-us/search?query=Glyph+Interface",
 };
 export const tasks = {
   Split:
@@ -42,7 +53,9 @@ const appButton = (name) =>
   "</button>";
 export const newDemo = (m) => ({
   app: "Lock",
-  paper: m.group,
+  paper: m.group % names.length,
+  alert: "Ring",
+  glyph: false,
   large: false,
   note: "",
   zoom: 1,
@@ -56,7 +69,15 @@ export const newDemo = (m) => ({
 });
 
 function zoomOptions(m) {
-  const options = m.ultraWide ? [m.brand === "Samsung" ? 0.6 : 0.5, 1] : [1];
+  const options = m.ultraWide
+    ? [
+        ["Samsung", "OnePlus", "Motorola", "Nothing"].includes(m.brand)
+          ? 0.6
+          : 0.5,
+        1,
+      ]
+    : [1];
+  if (m.additionalLens) options.push(m.additionalLens);
   if (m.zoom) options.push(m.zoom);
   return options;
 }
@@ -96,7 +117,7 @@ function quickPanel(m, s) {
     '</div><label>Brightness<input type="range" min="35" max="100" value="' +
     s.brightness +
     '" data-brightness></label>' +
-    (m.brand === "Google"
+    (groupedShade(m)
       ? '<p class="notice">No new notifications</p>'
       : '<button class="demo-action" data-app="Notifications">Notifications</button>') +
     "</div>"
@@ -417,14 +438,13 @@ export function drawDemo(slot, m, s) {
       Math.abs(dy) > Math.abs(dx) &&
       (from.v < 0.3 || s.app === "Shade")
     ) {
-      app =
-        m.brand === "Google"
-          ? s.app === "Shade"
-            ? "Controls"
-            : "Shade"
-          : from.u > 0.57 && m.cut !== "home"
-            ? "Controls"
-            : "Notifications";
+      app = groupedShade(m)
+        ? s.app === "Shade"
+          ? "Controls"
+          : "Shade"
+        : from.u > 0.57 && m.cut !== "home"
+          ? "Controls"
+          : "Notifications";
     } else if (dy < -19 && Math.abs(dy) > Math.abs(dx)) {
       if (s.app === "Lock") app = "Home";
       else if (m.cut === "home" && from.v > 0.8) app = "Controls";

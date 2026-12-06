@@ -11,6 +11,8 @@ const types = {
   ".json": "application/json",
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
+  ".glb": "model/gltf-binary",
+  ".usdz": "model/vnd.usdz+zip",
   ".mp4": "video/mp4",
   ".jpg": "image/jpeg",
   ".xml": "application/rss+xml",
@@ -390,6 +392,39 @@ try {
     await split.getByRole("textbox").fill("Check the larger screen");
     await split.getByRole("button", { name: "Capture" }).click();
     await split.getByRole("button", { name: "Photo saved" }).waitFor();
+    const scale = bench
+      .locator(".scale-preview")
+      .filter({ visible: true })
+      .last();
+    const scaleHref = await scale.getAttribute("href");
+    assert.match(scaleHref, /galaxy-z-fold7-open\.(glb|usdz)/);
+    const modelPath = scaleHref.includes("usdz")
+      ? "/shop/ar/ios/galaxy-z-fold7-open.usdz"
+      : "/shop/ar/android/galaxy-z-fold7-open.glb";
+    const asset = await context.request.get(origin + modelPath);
+    assert.equal(asset.status(), 200);
+    assert.match(
+      asset.headers()["content-type"],
+      /^model\/(gltf-binary|vnd\.usdz\+zip)/,
+    );
+    await bench.getByRole("button", { name: "Put back" }).click();
+    await pickStand("More brands", -0.72, "OnePlus 13");
+    await bench
+      .getByRole("heading", { name: "OnePlus 13", exact: true })
+      .waitFor();
+    await bench
+      .getByRole("combobox", { name: "OnePlus Alert Slider" })
+      .selectOption("Silent");
+    await bench.getByText("Silent mode", { exact: true }).waitFor();
+    await page.locator("#bench-compare").selectOption("nothing-phone-3a");
+    await bench.getByRole("button", { name: "Try Glyph lights" }).click();
+    assert.equal(
+      await bench
+        .getByRole("button", { name: "Try Glyph lights" })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    assert.equal(await page.locator("#rotation").inputValue(), "180");
     await bench.getByRole("button", { name: "Put back" }).click();
     if (rendered) {
       await room.focus();
@@ -403,7 +438,10 @@ try {
           touchPoints: [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }],
         });
         await page.waitForTimeout(230);
-        await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        await touch.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
       } else {
         await page.keyboard.down("w");
         await page.waitForTimeout(220);

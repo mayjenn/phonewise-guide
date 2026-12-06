@@ -11,4 +11,8 @@
   X-Robots-Tag: noindex, nofollow
 /latest-report.json
   Cache-Control: no-store
+/shop/ar/ios/*
+  Content-Type: model/vnd.usdz+zip
+/shop/ar/android/*
+  Content-Type: model/gltf-binary
 

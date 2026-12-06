@@ -1538,3 +1538,138 @@
 .hinge-wing {
   pointer-events: none;
 }
+.oxygen .cameras {
+  width: 54%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #4d5659;
+}
+.oxygen .cameras i {
+  width: 32%;
+}
+.oxygen .cameras i:first-child {
+  top: 14%;
+  left: 15%;
+}
+.oxygen .cameras i:nth-child(2) {
+  left: 51%;
+  top: 14%;
+}
+.oxygen .cameras i:nth-child(3) {
+  display: block;
+  left: 15%;
+  top: 51%;
+}
+.oxygen .flash {
+  left: 44%;
+  top: 15%;
+  z-index: 2;
+}
+.hardware-status {
+  font-size: 0.69rem;
+  color: #e3eedb;
+}
+.glyph-toggle {
+  margin-top: 5px;
+}
+.glyph .cameras {
+  width: 66%;
+  height: 10%;
+  left: 17%;
+  top: 13%;
+  border-radius: 100px;
+  background: #252c31;
+  z-index: 1;
+}
+.glyph .cameras i {
+  width: 23%;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+.glyph .cameras i:first-child {
+  left: 9%;
+}
+.glyph .cameras i:nth-child(2) {
+  left: 38%;
+}
+.glyph .cameras i:nth-child(3) {
+  display: block;
+  left: 67%;
+}
+.glyph .back::before,
+.glyph .back::after {
+  content: "";
+  position: absolute;
+  border: calc(var(--w) * 0.031) solid #999da3;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  inset: 9% 13% auto;
+  height: 17%;
+  transform: rotate(-11deg);
+  pointer-events: none;
+}
+.glyph .back::after {
+  inset: 11% 19% auto;
+  height: 17%;
+  transform: rotate(137deg);
+  border-top-color: transparent;
+  border-right-color: transparent;
+}
+.glyph-on .glyph .back::before,
+.glyph-on .glyph .back::after {
+  border-left-color: #fff6e9;
+  box-shadow: 0 0 7px #fff9;
+  filter: drop-shadow(0 0 4px #fff9);
+}
+.glyph .flash {
+  left: 75%;
+  top: 8%;
+}
+.moto .cameras {
+  width: 37%;
+  height: 18%;
+  background: var(--metal);
+}
+.moto .cameras i {
+  width: 36%;
+}
+.moto.moto-edge .cameras i:nth-child(3) {
+  display: block;
+  left: 8%;
+  bottom: 8%;
+}
+.moto .flash {
+  left: 31%;
+  top: 10%;
+}
+.glass.oxygen-os {
+  --screen-bg: #eceffc;
+  --screen-ink: #242847;
+  --system-accent: #3c445f;
+}
+.glass.nothing-os {
+  --screen-bg: #eeedf0;
+  --screen-ink: #1c1e21;
+  --system-accent: #ae2837;
+}
+.nothing-os .demo-launch b {
+  border-radius: 50%;
+  background: #292c32;
+}
+.scale-preview {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  min-height: 44px;
+  width: fit-content;
+}
+.scale-preview img {
+  width: 18px;
+  height: 18px;
+}
+.scale-preview[data-label]::after {
+  content: attr(data-label);
+}

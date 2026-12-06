@@ -1,4 +1,5 @@
 import test from "node:test";
+import { scalePreview } from "../public/shop/ar.mjs";
 import assert from "node:assert/strict";
 import { day, shortlist, validOffer, trend } from "../public/engine.mjs";
 import {
@@ -6,6 +7,33 @@ import {
   priceRows,
   costComparison,
 } from "../public/price-summary.mjs";
+
+test("scale previews keep physical size and a browsable fallback", () => {
+  const model = { id: "galaxy-z-fold7", name: "Galaxy Z Fold7" };
+  const ios = scalePreview(model, { open: true, platform: "ios" });
+  assert.equal(
+    ios.href,
+    "/shop/ar/ios/galaxy-z-fold7-open.usdz#allowsContentScaling=0",
+  );
+  const android = scalePreview(model, {
+    open: true,
+    platform: "android",
+    origin: "https://phonewise-guide.pages.dev",
+  });
+  const [intent, launch] = android.href.split("#Intent;");
+  const params = new URLSearchParams(intent.split("?")[1]);
+  assert.equal(
+    params.get("file"),
+    "https://phonewise-guide.pages.dev/shop/ar/android/galaxy-z-fold7-open.glb",
+  );
+  assert.equal(params.get("resizable"), "false");
+  assert.match(
+    decodeURIComponent(launch),
+    /\/shop\/\?phone=galaxy-z-fold7&pose=open/,
+  );
+  assert(scalePreview(model).download);
+});
+
 const now = Date.parse("2026-12-05T10:00:00Z");
 const p = (id, dex = false) => ({
   id,

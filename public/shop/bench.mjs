@@ -1,4 +1,5 @@
 import { models } from "./models.mjs";
+import { scalePreviewLink } from "./ar.mjs";
 import { drawDemo, guides, newDemo, tasks } from "./demo.mjs";
 
 const byId = (id) => document.getElementById(id);
@@ -57,11 +58,37 @@ function makePhone(i) {
     '<button class="power-key" aria-label="Wake or lock ' +
     m.name +
     '">Wake / lock</button>' +
+    (m.feature === "alert-slider"
+      ? '<label class="hinge-select">Alert Slider<select aria-label="OnePlus Alert Slider"><option>Silent</option><option>Vibrate</option><option>Ring</option></select></label><output class="hardware-status" aria-live="polite"></output>'
+      : m.feature === "glyph"
+        ? '<button class="power-key glyph-toggle" aria-pressed="false">Try Glyph lights</button>'
+        : "") +
     (m.fold
       ? '<label class="hinge-select">Hinge<select aria-label="Hinge on ' +
         m.name +
         '"><option value="0">Closed</option><option value="90">Half open</option><option value="180">Fully open</option></select></label>'
       : "");
+  if (m.feature === "alert-slider") {
+    const control = node.querySelector("select"),
+      status = node.querySelector("output");
+    control.value = screens[i].alert;
+    control.onchange = () => {
+      screens[i].alert = control.value;
+      status.textContent = control.value + " mode";
+    };
+  } else if (m.feature === "glyph") {
+    const toggle = node.querySelector(".glyph-toggle");
+    function showGlyph() {
+      node.classList.toggle("glyph-on", screens[i].glyph);
+      toggle.setAttribute("aria-pressed", String(screens[i].glyph));
+    }
+    showGlyph();
+    toggle.onclick = () => {
+      screens[i].glyph = !screens[i].glyph;
+      showGlyph();
+      if (screens[i].glyph) rotate(180, 0);
+    };
+  }
   if (m.fold) {
     const hinge = node.querySelector(".hinge-select select");
     hinge.value = pose;
@@ -111,7 +138,7 @@ function layout() {
     "--bench-height",
     Math.ceil(
       Math.max(...ids.map((i) => dimensions(i).h)) * scale +
-        (ids.some((i) => models[i].fold) ? 138 : 88),
+        (ids.some((i) => models[i].fold || models[i].feature) ? 145 : 88),
     ) + "px",
   );
   stage.querySelectorAll(".model-slot").forEach((slot) => {
@@ -186,7 +213,9 @@ function render() {
       const m = models[i];
       const size = dimensions(i);
       return (
-        "<div><strong>" +
+        '<div data-phone-info="' +
+        i +
+        '"><strong>' +
         m.name +
         "</strong><p>" +
         m.finish +
@@ -213,11 +242,19 @@ function render() {
         '/">Prices &amp; specs</a> · <a href="' +
         m.source +
         '">Dimensions</a> · <a href="' +
-        guides[m.brand] +
+        (guides[m.brand] || m.source) +
         '">Gesture reference</a></div>'
       );
     })
     .join("");
+  for (const i of ids) {
+    const model = models[i],
+      pose = poses.get(i) || 0;
+    if (pose === 90) continue;
+    byId("bench-info")
+      .querySelector('[data-phone-info="' + i + '"]')
+      .append(scalePreviewLink(model, pose === 180));
+  }
   if (second !== null) {
     const a = { ...models[first], ...dimensions(first) },
       b = { ...models[second], ...dimensions(second) };
@@ -346,6 +383,10 @@ const param = new URLSearchParams(location.search);
 const initial = models.findIndex((m) => m.id === param.get("phone"));
 if (initial >= 0) {
   pick(initial);
+  if (param.get("pose") === "open" && models[initial].fold) {
+    poses.set(initial, 180);
+    render();
+  }
   if (
     [...compare.options].some((option) => option.value === param.get("compare"))
   ) {
