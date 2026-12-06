@@ -39,6 +39,8 @@ async function check() {
     "/finder/",
     "/compare/",
     "/prices/",
+    "/shop/",
+    "/shop/room.bundle.mjs",
     "/data.json",
     "/dashboard/",
   ]) {
@@ -47,6 +49,8 @@ async function check() {
     });
     assert.equal(r.status, 200, pathname);
     if (pathname.endsWith("json")) assert((await r.json()).catalog.length >= 8);
+    else if (pathname.endsWith(".mjs"))
+      assert.match(r.headers.get("content-type") || "", /javascript/);
     else assert((await r.text()).includes("Phonewise"));
   }
 }

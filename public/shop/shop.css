@@ -1282,3 +1282,259 @@
   border-radius: 20px;
   font-size: 8cqw;
 }
+.walk-buttons button {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.station-buttons button,
+.walk-buttons button {
+  min-height: 44px;
+}
+@media (pointer: coarse) {
+  #shop-scene canvas {
+    touch-action: pan-y;
+  }
+  #shop-scene {
+    height: clamp(257px, 48dvh, 410px);
+  }
+  .walk-buttons {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: 100%;
+  }
+  .walk-buttons button {
+    min-width: 0;
+  }
+  .shop-bar button {
+    font-size: 0.85rem;
+  }
+}
+.hinge-select {
+  display: grid;
+  gap: 3px;
+  color: #e8eee7;
+  font-size: 0.7rem;
+  text-align: center;
+  margin-top: 7px;
+}
+.hinge-select select {
+  font: inherit;
+  min-height: 31px;
+  padding: 3px;
+  color: #eff6e8;
+  background: #1c392e;
+  border: 1px solid #78928a;
+  border-radius: 6px;
+}
+.handset.cover {
+  --frame: calc(var(--w) * 0.042);
+}
+.handset.flip.cover .front {
+  padding-bottom: calc(var(--h) * 0.045);
+}
+.handset.flip.cover .front:before {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  left: 9%;
+  bottom: 9%;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #161e22;
+  border: 1px solid #6e757a;
+  box-shadow: calc(var(--w) * 0.16) 0 #161e22;
+  pointer-events: none;
+}
+.handset.flip.cover .demo-widget {
+  margin-top: 12%;
+  margin-bottom: 5%;
+  padding-block: 5%;
+}
+.handset.flip.cover .lock-clock {
+  padding-top: 19%;
+}
+.handset.flip.cover .demo-widget strong {
+  font-size: 15cqw;
+}
+.handset.flip.cover .demo-library {
+  margin-top: 3%;
+}
+.handset.flip.cover .camera-app {
+  padding: 10% 0 8%;
+}
+.handset.flip.cover .panel-right,
+.handset.flip.cover .panel-left {
+  height: 14%;
+}
+.book-open .glass::after {
+  content: "";
+  position: absolute;
+  inset: 0 49.15%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #40565c52,
+    #ecf0e05a,
+    transparent
+  );
+  pointer-events: none;
+  z-index: 7;
+}
+.book-open .cutout {
+  left: 76%;
+  width: 3%;
+}
+.book-open .demo-widget {
+  margin-top: 12%;
+  padding-block: 6%;
+  margin-bottom: 5%;
+}
+.book-open .demo-launch b {
+  width: 12cqw;
+  font-size: 8cqw;
+}
+.book-open .demo-library {
+  margin-top: 4%;
+  font-size: 5cqw;
+}
+.book-open .demo-panel {
+  padding-top: 9%;
+  font-size: 6cqw;
+}
+.book-open .demo-panel .demo-launch {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.book-open .cutout,
+.flip.cover .cutout {
+  height: auto;
+}
+.flex-pose .handset .back,
+.flex-pose .handset .rim,
+.flex-pose .handset .rail,
+.flex-pose .handset .end {
+  visibility: hidden;
+}
+.hinge-base,
+.hinge-wing {
+  position: absolute;
+  background: linear-gradient(140deg, var(--finish), #394448);
+  border: 1px solid var(--metal);
+  border-radius: var(--radius);
+  transform-style: preserve-3d;
+}
+.flex-pose .flip .hinge-base,
+.flex-pose .flip .hinge-wing {
+  width: 100%;
+  height: 50%;
+  left: 0;
+}
+.flex-pose .flip .hinge-base {
+  bottom: 0;
+  transform: rotateX(57deg);
+  transform-origin: top center;
+}
+.flex-pose .flip .hinge-wing {
+  top: 0;
+  transform: rotateX(-14deg);
+  transform-origin: bottom center;
+  background: linear-gradient(155deg, #4b5c5d, #111822);
+}
+.flex-pose .flip .front {
+  height: 50%;
+  top: auto;
+  bottom: 0;
+  transform: rotateX(57deg) translateZ(1px);
+  transform-origin: top center;
+}
+.flex-pose .book .hinge-base,
+.flex-pose .book .hinge-wing {
+  width: 50%;
+  height: 100%;
+  top: 0;
+}
+.flex-pose .book .hinge-base {
+  right: 0;
+  transform: rotateY(16deg);
+  transform-origin: left center;
+}
+.flex-pose .book .hinge-wing {
+  left: 0;
+  transform: rotateY(-62deg);
+  transform-origin: right center;
+  background: linear-gradient(155deg, #4b5c5d, #111822);
+}
+.flex-pose .book .front {
+  width: 50%;
+  left: auto;
+  right: 0;
+  transform: rotateY(16deg) translateZ(1px);
+  transform-origin: left center;
+}
+.flex-pose .glass .home-key,
+.flex-pose .glass .cutout,
+.flex-pose .glass .panel-right,
+.flex-pose .glass .panel-left {
+  display: none;
+}
+.flex-screen {
+  position: absolute;
+  inset: 7% 4% 3%;
+  background: #172325;
+  color: #eee;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 3px;
+}
+.flex-screen .camera-scene {
+  grid-column: 1/-1;
+  aspect-ratio: auto;
+}
+.flex-screen button {
+  background: #324e4a;
+  color: white;
+  border-radius: 5px;
+  font-size: 8cqw;
+  padding: 4px 1px;
+}
+.split-screen {
+  position: absolute;
+  inset: 13% 3% 13%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  font-size: 6cqw;
+}
+.split-screen > div {
+  min-width: 0;
+  background: var(--screen-bg);
+  color: var(--screen-ink);
+  border-radius: 8px;
+  padding: 7%;
+  overflow: hidden;
+}
+.split-screen h3 {
+  font-size: inherit;
+  margin: 0 0 6%;
+  font-weight: 700;
+}
+.split-screen textarea {
+  width: 100%;
+  height: 70%;
+  padding: 2px;
+  box-sizing: border-box;
+  font: inherit;
+  resize: none;
+  background: #fff;
+  color: #25352c;
+}
+.split-screen .demo-action {
+  font-size: 5cqw;
+  min-height: 18px;
+}
+.hinge-base,
+.hinge-wing {
+  pointer-events: none;
+}

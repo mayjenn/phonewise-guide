@@ -6,6 +6,8 @@ export const guides = {
   Samsung: "https://www.samsung.com/us/support/answer/ANS10004612/",
 };
 export const tasks = {
+  Split:
+    "A book-style foldable opens a larger screen. Try framing a photo while the notes pane stays open.",
   Home: "Unlock each phone. Try opening the app grid and returning Home.",
   Controls:
     "From Home, swipe down from the top right on Face ID iPhones and Galaxy. Swipe down twice on Pixel. On iPhone SE, swipe up from the bottom edge.",
@@ -103,6 +105,24 @@ function quickPanel(m, s) {
 
 function shell(m, s) {
   switch (s.app) {
+    case "Flex":
+      return (
+        '<div class="flex-screen">' +
+        scene(s.zoom) +
+        '<button data-capture aria-label="Take flex-mode demo photo">' +
+        (s.saved === null ? "Capture" : "Capture again") +
+        '</button><button data-app="Gallery">Gallery</button></div>'
+      );
+    case "Split":
+      return (
+        '<div class="split-screen"><div><h3>Camera</h3>' +
+        scene(s.zoom) +
+        '<button class="demo-action" data-capture>' +
+        (s.saved === null ? "Capture" : "Photo saved") +
+        '</button></div><div><h3>Notes</h3><textarea aria-label="Demo note on ' +
+        m.name +
+        '" maxlength="500" placeholder="Type while the camera stays open"></textarea></div></div>'
+      );
     case "Lock":
       return (
         '<div class="lock-clock"><span>Tuesday, December 8</span><strong>09:41</strong></div><button class="unlock" data-app="Home">' +

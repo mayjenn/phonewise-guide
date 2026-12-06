@@ -9,6 +9,7 @@ const compare = byId("bench-compare"),
   slider = byId("rotation"),
   task = byId("demo-task");
 const screens = models.map(newDemo);
+const poses = new Map();
 const calibration = byId("calibration-scale"),
   scaleStatus = byId("scale-status");
 let first = 0,
@@ -17,6 +18,7 @@ let first = 0,
   tilt = 0,
   calibrated = null;
 const held = () => (second === null ? [first] : [first, second]);
+const dimensions = (i) => (poses.get(i) ? models[i].fold : models[i]);
 
 function makePhone(i) {
   const m = models[i],
@@ -26,25 +28,61 @@ function makePhone(i) {
   node.setAttribute("aria-label", m.name);
   node.dataset.index = i;
   node.style.setProperty("--finish", m.color);
+  const pose = poses.get(i) || 0;
+  const folded = m.fold && pose === 0;
+  const flex = m.fold && pose === 90;
+  node.classList.toggle("flex-pose", !!flex);
+  node.classList.toggle("book-open", m.fold?.axis === "book" && pose === 180);
   node.innerHTML =
     '<div class="handset ' +
     m.skin +
+    (folded ? " cover" : "") +
     '"><div class="back"><div class="cameras"><i></i><i></i><i></i><i></i><i></i></div><span class="flash"></span><span class="maker">' +
     m.brand +
     "</span></div>" +
     '<i class="rail rail-left"></i><i class="rail rail-right"></i><i class="end end-top"></i><i class="end end-bottom"><b></b></i>' +
+    (flex
+      ? '<div class="hinge-base"></div><div class="hinge-wing"></div>'
+      : "") +
     '<div class="front ' +
     m.cut +
     '"><div class="glass"></div>' +
     (m.cut === "home"
       ? '<button class="hardware-home" aria-label="Press iPhone Home button"></button>'
       : "") +
-    '</div></div><span class="model-caption">' +
+    "</div>" +
+    '</div><span class="model-caption">' +
     m.name +
     "</span>" +
     '<button class="power-key" aria-label="Wake or lock ' +
     m.name +
-    '">Wake / lock</button>';
+    '">Wake / lock</button>' +
+    (m.fold
+      ? '<label class="hinge-select">Hinge<select aria-label="Hinge on ' +
+        m.name +
+        '"><option value="0">Closed</option><option value="90">Half open</option><option value="180">Fully open</option></select></label>'
+      : "");
+  if (m.fold) {
+    const hinge = node.querySelector(".hinge-select select");
+    hinge.value = pose;
+    hinge.onchange = () => {
+      const next = Number(hinge.value);
+      poses.set(i, next);
+      screens[i].app =
+        next === 0
+          ? "Lock"
+          : next === 90
+            ? "Flex"
+            : task.value === "Split" && m.fold.axis === "book"
+              ? "Split"
+              : "Home";
+      if (screens[i].app === "Flex") rotate(0, 0);
+      render();
+      stage
+        .querySelector('[data-index="' + i + '"] select')
+        .focus({ preventScroll: true });
+    };
+  }
   drawDemo(node, m, screens[i]);
   return node;
 }
@@ -55,7 +93,7 @@ function layout() {
   if (!width) return;
   const maxWidth =
     (width - (ids.length === 2 ? 32 : 24)) /
-    ids.reduce((sum, i) => sum + models[i].w, 0);
+    ids.reduce((sum, i) => sum + dimensions(i).w, 0);
   const fit = Math.min(
     2.65,
     maxWidth,
@@ -71,10 +109,13 @@ function layout() {
         : "Both phones fit at a reduced scale. Inspect one phone for the calibrated size.";
   stage.style.setProperty(
     "--bench-height",
-    Math.ceil(Math.max(...ids.map((i) => models[i].h)) * scale + 88) + "px",
+    Math.ceil(
+      Math.max(...ids.map((i) => dimensions(i).h)) * scale +
+        (ids.some((i) => models[i].fold) ? 138 : 88),
+    ) + "px",
   );
   stage.querySelectorAll(".model-slot").forEach((slot) => {
-    const m = models[slot.dataset.index];
+    const m = dimensions(Number(slot.dataset.index));
     for (const k of ["w", "h", "d"])
       slot.style.setProperty("--" + k, m[k] * scale + "px");
   });
@@ -115,6 +156,18 @@ function describe(a, b) {
   return changes.join(" ");
 }
 function switchTask(app) {
+  if (app === "Split") {
+    for (const i of held()) {
+      if (models[i].fold?.axis === "book") {
+        poses.set(i, 180);
+        screens[i].app = "Split";
+      } else screens[i].app = "Home";
+    }
+    render();
+    byId("demo-hint").textContent = tasks.Split;
+    rotate(0, 0);
+    return;
+  }
   for (const slot of stage.querySelectorAll(".model-slot")) {
     const i = Number(slot.dataset.index);
     screens[i].app = app;
@@ -131,17 +184,25 @@ function render() {
   byId("bench-info").innerHTML = ids
     .map((i) => {
       const m = models[i];
+      const size = dimensions(i);
       return (
         "<div><strong>" +
         m.name +
         "</strong><p>" +
         m.finish +
+        (m.fold
+          ? poses.get(i) === 90
+            ? " · Half-open hinge · unfolded body"
+            : poses.get(i)
+              ? " · Open"
+              : " · Closed"
+          : "") +
         " · " +
-        m.h +
+        size.h +
         " × " +
-        m.w +
+        size.w +
         " × " +
-        m.d +
+        size.d +
         " mm · " +
         m.weight +
         " g · " +
@@ -158,8 +219,8 @@ function render() {
     })
     .join("");
   if (second !== null) {
-    const a = models[first],
-      b = models[second];
+    const a = { ...models[first], ...dimensions(first) },
+      b = { ...models[second], ...dimensions(second) };
     byId("bench-info").insertAdjacentHTML(
       "beforeend",
       '<p class="size-diff">' +
@@ -179,6 +240,7 @@ function pick(i) {
   if (!models[i]) return;
   first = i;
   second = null;
+  poses.clear();
   degrees = tilt = 0;
   task.value = "";
   byId("demo-hint").textContent =
@@ -205,7 +267,13 @@ compare.onchange = () => {
     compare.value === ""
       ? null
       : models.findIndex((m) => m.id === compare.value);
-  if (second !== null) screens[second].app = task.value || "Lock";
+  if (second !== null) {
+    if (task.value === "Split") {
+      switchTask("Split");
+      return;
+    }
+    screens[second].app = task.value || "Lock";
+  }
   render();
 };
 task.onchange = () => switchTask(task.value || "Lock");

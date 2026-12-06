@@ -6,6 +6,7 @@ const tones = [
   ["#d9eee1", "#255c50"],
   ["#e6efc7", "#52613a"],
   ["#e0d7f3", "#544264"],
+  ["#d1e6ed", "#315264"],
 ];
 export function openRoom(host, pick) {
   const renderer = new T.WebGLRenderer({
@@ -200,11 +201,12 @@ export function openRoom(host, pick) {
       c.fillText(brand, 39, 351);
       c.font = "26px Arial";
       c.fillText(
-        k === 0
-          ? "iPhone collection"
-          : k === 1
-            ? "Pixel collection"
-            : "Galaxy collection",
+        [
+          "iPhone collection",
+          "Pixel collection",
+          "Galaxy collection",
+          "Book and flip phones",
+        ][k],
         43,
         402,
       );
@@ -327,6 +329,16 @@ export function openRoom(host, pick) {
       entries.forEach(({ m, i }, j) => handset(m, i, (j - 1.5) * 0.48, g));
     }
   });
+  const foldCounter = new T.Group();
+  scene.add(foldCounter);
+  foldCounter.position.set(-4.7, 0, 3.45);
+  foldCounter.rotation.y = Math.PI / 2;
+  rounded(2.18, 0.1, 0.83, 0.048, "#d9be91", 0, 0.94, 0.02, foldCounter);
+  rounded(1.82, 0.82, 0.56, 0.045, "#42606a", 0, 0.48, 0.02, foldCounter);
+  picture(2.05, 1.31, sign("Foldables", 3), 0, 2.04, -0.51, foldCounter);
+  models
+    .flatMap((m, i) => (m.fold ? [{ m, i }] : []))
+    .forEach(({ m, i }, j) => handset(m, i, (j - 1.5) * 0.48, foldCounter));
   function plant(x, z) {
     mesh(
       new T.CylinderGeometry(0.25, 0.18, 0.44, 18),
@@ -393,6 +405,11 @@ export function openRoom(host, pick) {
     last = t;
     const has = (...s) => (s.some((v) => keys.has(v)) ? 1 : 0);
     yaw += (has("arrowleft") - has("arrowright")) * dt * 1.7;
+    pitch = clamp(
+      pitch + (has("look-up") - has("look-down")) * dt * 1.3,
+      -0.85,
+      0.75,
+    );
     step(
       (has("w", "arrowup") - has("s", "arrowdown")) * dt * 2,
       (has("d") - has("a")) * dt * 2,
@@ -473,10 +490,10 @@ export function openRoom(host, pick) {
     (b) =>
       (b.onclick = () => {
         const k = Number(b.dataset.station);
-        const rear = k >= 3;
-        x = k < 0 ? 0 : ((k % 3) - 1) * (rear ? -2.65 : 2.65);
-        z = k < 0 ? 4.6 : rear ? 5.45 : 1.55;
-        yaw = k === -2 || rear ? Math.PI : 0;
+        const rear = k >= 3 && k < 6;
+        x = k === 6 ? -3.15 : k < 0 ? 0 : ((k % 3) - 1) * (rear ? -2.65 : 2.65);
+        z = k === 6 ? 3.45 : k < 0 ? 4.6 : rear ? 5.45 : 1.55;
+        yaw = k === 6 ? Math.PI / 2 : k === -2 || rear ? Math.PI : 0;
         pitch = k === -2 ? 0.39 : k < 0 ? -0.13 : -0.22;
         document
           .querySelectorAll("[data-station]")
@@ -484,16 +501,43 @@ export function openRoom(host, pick) {
         draw();
       }),
   );
-  document.querySelectorAll("[data-move]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const a = b.dataset.move;
-        if (a === "left") yaw += 0.29;
-        else if (a === "right") yaw -= 0.29;
-        else step(a === "forward" ? 0.38 : -0.38, 0);
-        draw();
-      }),
-  );
+  const moveKeys = {
+    left: "arrowleft",
+    right: "arrowright",
+    forward: "arrowup",
+    back: "arrowdown",
+    "look-up": "look-up",
+    "look-down": "look-down",
+  };
+  for (const b of document.querySelectorAll("[data-move]")) {
+    const action = b.dataset.move,
+      key = moveKeys[action];
+    let started = 0;
+    b.onpointerdown = (e) => {
+      if (e.button !== 0) return;
+      started = performance.now();
+      b.setPointerCapture(e.pointerId);
+      keys.add(key);
+      if (!frame) {
+        last = started;
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    b.onlostpointercapture = () => keys.delete(key);
+    b.onclick = (e) => {
+      if (e.detail > 0 && started && performance.now() - started > 160) return;
+      if (action === "left" || action === "right")
+        yaw += (action === "left" ? 1 : -1) * 0.23;
+      else if (action.startsWith("look"))
+        pitch = clamp(
+          pitch + (action === "look-up" ? 1 : -1) * 0.19,
+          -0.85,
+          0.75,
+        );
+      else step(action === "forward" ? 0.28 : -0.28, 0);
+      draw();
+    };
+  }
   resize();
   host.querySelector(".room-status").hidden = true;
   canvas.addEventListener("webglcontextlost", (e) => {

@@ -1012,6 +1012,19 @@ summary {
     width: 100%;
   }
 }
+@media (pointer: coarse) {
+  .field input:not([type="checkbox"]):not([type="radio"]),
+  .field select,
+  #catalog-search,
+  #catalog-brand {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  #mobilenav a,
+  .head-actions button {
+    min-height: 44px;
+  }
+}
 @media (max-width: 760px) {
   .foot {
     display: grid;

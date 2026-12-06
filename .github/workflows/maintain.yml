@@ -58,6 +58,14 @@ jobs:
       - run: python scripts/test_used_listings.py
       - run: npm run build
       - run: npm run browser
+      - name: Install WebKit for mobile browser checks
+        if: github.event_name == 'push'
+        run: node node_modules/playwright-core/cli.js install --with-deps webkit
+      - name: Check mobile flows in WebKit
+        if: github.event_name == 'push'
+        env:
+          QA_ENGINE: webkit
+        run: npm run browser
       - name: Save validated observations
         if: github.event_name != 'push'
         run: |
