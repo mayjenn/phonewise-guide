@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-05T18:51:10.164Z",
+  "checked": "2026-12-06T18:47:06.832Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -225,10 +225,70 @@
       "at": "2026-12-05T18:51:10.164Z",
       "status": 200,
       "method": "GET"
+    },
+    "https://motorolanews.com/designed-for-comfort-built-for-everyday-entertainment-introducing-the-new-motorola-edge-2026-and-moto-buds-2/": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://motorolanews.com/power-style-and-flexibility-motorola-introduces-three-new-flip-devices-to-the-razr-family/": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://www.samsung.com/us/support/answer/ANS10002057/": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.motorola.com/us/en/p/phones/razr/razr-ultra-2026/pmipmjk44m3": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.motorola.com/us/en/p/phones/razr/razr-2026/pmipmjl44m7": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.motorola.com/us/en/p/phones/razr/razr-plus-2026/pmipmjq44ms": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://motorolanews.com/introducing-moto-g-stylus-2026-and-moto-pad-2026-where-ideas-take-shape-across-screens/": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://www.motorola.com/us/en/p/phones/moto-g/g-stylus-2026/pmipmjg43mp": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.samsung.com/us/smartphones/galaxy-a37-5g/": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.samsung.com/us/smartphones/galaxy-a57-5g/": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://us.nothing.tech/products/phone-4a-pro": {
+      "at": "2026-12-06T18:47:06.832Z",
+      "status": 200,
+      "method": "GET"
     }
   },
   "broken": 0,
-  "unconfirmed": 4,
+  "unconfirmed": 7,
   "specReviewDue": [],
   "releaseCandidates": [
     {

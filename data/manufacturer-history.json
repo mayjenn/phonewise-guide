@@ -40,5 +40,47 @@
     "condition": "refurbished",
     "date": "2026-12-05",
     "price": 649.0
+  },
+  {
+    "id": "pixel-10a",
+    "condition": "new",
+    "date": "2026-12-06",
+    "price": 549.0
+  },
+  {
+    "id": "pixel-11",
+    "condition": "new",
+    "date": "2026-12-06",
+    "price": 699.0
+  },
+  {
+    "id": "pixel-8",
+    "condition": "refurbished",
+    "date": "2026-12-06",
+    "price": 389.0
+  },
+  {
+    "id": "pixel-8-pro",
+    "condition": "refurbished",
+    "date": "2026-12-06",
+    "price": 549.0
+  },
+  {
+    "id": "pixel-8a",
+    "condition": "refurbished",
+    "date": "2026-12-06",
+    "price": 339.0
+  },
+  {
+    "id": "pixel-9",
+    "condition": "refurbished",
+    "date": "2026-12-06",
+    "price": 499.0
+  },
+  {
+    "id": "pixel-9-pro",
+    "condition": "refurbished",
+    "date": "2026-12-06",
+    "price": 649.0
   }
 ]
