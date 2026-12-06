@@ -1,9 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { models } from "../public/shop/models.mjs";
 const { catalog, market } = JSON.parse(fs.readFileSync("dist/data.json"));
 assert.equal(new Set(catalog.map((p) => p.id)).size, catalog.length);
 assert(catalog.length >= 8);
+assert.equal(new Set(models.map((m) => m.id)).size, models.length);
+for (const model of models) {
+  assert(catalog.some((p) => p.id === model.id && p.brand === model.brand));
+  assert([model.w, model.h, model.d, model.weight].every((v) => Number.isFinite(v) && v > 0));
+  assert.equal(new URL(model.source).protocol, "https:");
+}
+assert(fs.existsSync("dist/assets/showroom-camera.webp"));
 for (const p of catalog) {
   assert.match(p.id, /^[a-z0-9-]+$/);
   assert(

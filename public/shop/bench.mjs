@@ -1,168 +1,133 @@
 import { models } from "./models.mjs";
+import { drawDemo, guides, newDemo, tasks } from "./demo.mjs";
+
 const byId = (id) => document.getElementById(id);
 const room = byId("shop-scene"),
   dialog = byId("shop-bench"),
-  stage = byId("bench-stage"),
-  compare = byId("bench-compare"),
-  slider = byId("rotation");
-const screens = models.map((m) => ({
-  app: "Home",
-  paper: m.brand === "Samsung" ? 2 : m.brand === "Apple" ? 1 : 0,
-  large: false,
-  note: "",
-}));
+  stage = byId("bench-stage");
+const compare = byId("bench-compare"),
+  slider = byId("rotation"),
+  task = byId("demo-task");
+const screens = models.map(newDemo);
+const calibration = byId("calibration-scale"),
+  scaleStatus = byId("scale-status");
 let first = 0,
   second = null,
-  degrees = 0;
-const names = ["Lagoon", "Apricot", "Twilight"];
-function applyScreen(el, i) {
-  const s = screens[i],
-    m = models[i],
-    front = el.querySelector(".glass");
-  front.className =
-    "glass wallpaper-" + s.paper + (s.large ? " large-type" : "");
-  const home =
-    '<button class="home-key" data-app="Home" aria-label="Return to demo home screen"><span></span></button>';
-  let body = "";
-  if (s.app === "Home") {
-    body =
-      '<div class="demo-clock">09:41</div><div class="demo-apps">' +
-      [
-        ["Wallpapers", "◒"],
-        ["Notes", "▤"],
-        ["Settings", "⚙"],
-      ]
-        .map(
-          ([name, sym]) =>
-            '<button data-app="' +
-            name +
-            '"><b>' +
-            sym +
-            "</b>" +
-            name +
-            "</button>",
-        )
-        .join("") +
-      "</div>";
-  } else if (s.app === "Wallpapers") {
-    body =
-      '<div class="demo-pane"><h3>Wallpapers</h3>' +
-      names
-        .map(
-          (n, k) =>
-            '<button class="swatch wallpaper-' +
-            k +
-            '" data-paper="' +
-            k +
-            '" aria-pressed="' +
-            (s.paper === k) +
-            '">' +
-            n +
-            "</button>",
-        )
-        .join("") +
-      "</div>" +
-      home;
-  } else if (s.app === "Notes") {
-    body =
-      '<div class="demo-pane"><h3>Notes</h3><textarea maxlength="500" aria-label="Demo note on ' +
-      m.name +
-      '" placeholder="Try typing a note…"></textarea></div>' +
-      home;
-  } else {
-    body =
-      '<div class="demo-pane"><h3>Settings</h3><p>Display size</p><button class="font-choice" data-type aria-pressed="' +
-      s.large +
-      '">' +
-      (s.large ? "Large text" : "Standard text") +
-      '</button><p class="type-sample">The quick brown fox jumps over the lazy dog.</p></div>' +
-      home;
-  }
-  front.innerHTML =
-    '<i class="cutout ' + m.cut + '" aria-hidden="true"></i>' + body;
-  const note = front.querySelector("textarea");
-  if (note) {
-    note.value = s.note;
-    note.oninput = () => {
-      s.note = note.value;
-    };
-  }
-  front.onclick = (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    if (b.dataset.app) s.app = b.dataset.app;
-    else if (b.hasAttribute("data-paper")) s.paper = Number(b.dataset.paper);
-    else if (b.hasAttribute("data-type")) s.large = !s.large;
-    applyScreen(el, i);
-    const focus = front.querySelector(
-      s.app === "Home"
-        ? "[data-app]"
-        : b.hasAttribute("data-type")
-          ? "[data-type]"
-          : b.hasAttribute("data-paper")
-            ? '[aria-pressed="true"]'
-            : "textarea,button",
-    );
-    focus?.focus({ preventScroll: true });
-  };
-}
-function phone(i) {
+  degrees = 0,
+  tilt = 0,
+  calibrated = null;
+const held = () => (second === null ? [first] : [first, second]);
+
+function makePhone(i) {
   const m = models[i],
     node = document.createElement("div");
   node.className = "model-slot";
   node.setAttribute("role", "group");
   node.setAttribute("aria-label", m.name);
+  node.dataset.index = i;
+  node.style.setProperty("--finish", m.color);
   node.innerHTML =
     '<div class="handset ' +
     m.skin +
     '"><div class="back"><div class="cameras"><i></i><i></i><i></i><i></i><i></i></div><span class="flash"></span><span class="maker">' +
     m.brand +
-    '</span></div><i class="rail rail-left"></i><i class="rail rail-right"></i>' +
-    Array.from(
-      { length: 7 },
-      (_, j) =>
-        '<i class="rim" style="--slice:' + ((j + 1) / 8 - 0.5) + '"></i>',
-    ).join("") +
-    '<div class="front"><div class="glass"></div></div></div><span class="model-caption">' +
+    "</span></div>" +
+    '<i class="rail rail-left"></i><i class="rail rail-right"></i><i class="end end-top"></i><i class="end end-bottom"><b></b></i>' +
+    '<div class="front ' +
+    m.cut +
+    '"><div class="glass"></div>' +
+    (m.cut === "home"
+      ? '<button class="hardware-home" aria-label="Press iPhone Home button"></button>'
+      : "") +
+    '</div></div><span class="model-caption">' +
     m.name +
-    "</span>";
-  node.style.setProperty("--finish", m.color);
-  node.dataset.index = i;
-  applyScreen(node, i);
+    "</span>" +
+    '<button class="power-key" aria-label="Wake or lock ' +
+    m.name +
+    '">Wake / lock</button>';
+  drawDemo(node, m, screens[i]);
   return node;
 }
+
 function layout() {
-  const ids = second === null ? [first] : [first, second];
-  const width = stage.clientWidth;
+  const ids = held(),
+    width = stage.clientWidth;
   if (!width) return;
-  const scale = Math.min(
-    2.45,
-    (width - (ids.length === 2 ? 42 : 28)) /
-      ids.reduce((sum, i) => sum + models[i].w, 0),
-    Math.min(410, Math.max(252, window.innerHeight * 0.46)) / 165,
+  const maxWidth =
+    (width - (ids.length === 2 ? 32 : 24)) /
+    ids.reduce((sum, i) => sum + models[i].w, 0);
+  const fit = Math.min(
+    2.65,
+    maxWidth,
+    Math.min(440, Math.max(252, window.innerHeight * 0.48)) / 163,
   );
-  stage.style.setProperty("--scale", scale);
-  stage.style.setProperty("--bench-height", Math.ceil(165 * scale + 56) + "px");
+  const actual = calibrated !== null && calibrated <= maxWidth;
+  const scale = actual ? calibrated : fit;
+  scaleStatus.textContent =
+    calibrated === null
+      ? ""
+      : actual
+        ? "Calibrated scale applied."
+        : "Both phones fit at a reduced scale. Inspect one phone for the calibrated size.";
+  stage.style.setProperty(
+    "--bench-height",
+    Math.ceil(Math.max(...ids.map((i) => models[i].h)) * scale + 88) + "px",
+  );
   stage.querySelectorAll(".model-slot").forEach((slot) => {
-    const m = models[Number(slot.dataset.index)];
+    const m = models[slot.dataset.index];
     for (const k of ["w", "h", "d"])
       slot.style.setProperty("--" + k, m[k] * scale + "px");
   });
 }
-function rotation(value) {
+function rotate(value, up = tilt) {
   degrees = Number(value);
+  tilt = up;
   slider.value = degrees;
   stage.style.setProperty("--yaw", degrees + "deg");
-  const away = Math.abs(degrees) >= 85;
+  stage.style.setProperty("--tilt", tilt + "deg");
+  const away = Math.abs(degrees) >= 75 || Math.abs(tilt) >= 65;
   stage.querySelectorAll(".front").forEach((v) => {
     v.inert = away;
   });
   byId("flip").textContent = away ? "Show front" : "Show back";
 }
+function describe(a, b) {
+  const changes = [
+    ["w", "wider", "mm"],
+    ["h", "taller", "mm"],
+    ["d", "thicker", "mm"],
+    ["weight", "heavier", "g"],
+  ].flatMap(([key, label, unit]) => {
+    const delta = Math.round(Math.abs(a[key] - b[key]) * 100) / 100;
+    return delta
+      ? [
+          (a[key] > b[key] ? a.name : b.name) +
+            " is " +
+            delta +
+            " " +
+            unit +
+            " " +
+            label +
+            ".",
+        ]
+      : [];
+  });
+  return changes.join(" ");
+}
+function switchTask(app) {
+  for (const slot of stage.querySelectorAll(".model-slot")) {
+    const i = Number(slot.dataset.index);
+    screens[i].app = app;
+    drawDemo(slot, models[i], screens[i]);
+  }
+  byId("demo-hint").textContent =
+    tasks[app] || "Unlock the screen or pick an activity to try.";
+  rotate(0, 0);
+}
 function render() {
-  const ids = second === null ? [first] : [first, second];
+  const ids = held();
   byId("bench-title").textContent = ids.map((i) => models[i].name).join(" & ");
-  stage.replaceChildren(...ids.map(phone));
+  stage.replaceChildren(...ids.map(makePhone));
   byId("bench-info").innerHTML = ids
     .map((i) => {
       const m = models[i];
@@ -177,25 +142,29 @@ function render() {
         m.w +
         " × " +
         m.d +
-        ' mm</p><a href="/phones/' +
+        " mm · " +
+        m.weight +
+        " g · " +
+        m.port +
+        "</p>" +
+        '<a href="/phones/' +
         m.id +
         '/">Prices &amp; specs</a> · <a href="' +
         m.source +
-        '">Manufacturer dimensions</a></div>'
+        '">Dimensions</a> · <a href="' +
+        guides[m.brand] +
+        '">Gesture reference</a></div>'
       );
     })
     .join("");
   if (second !== null) {
     const a = models[first],
-      b = models[second],
-      delta = Math.abs(a.w - b.w).toFixed(1);
+      b = models[second];
     byId("bench-info").insertAdjacentHTML(
       "beforeend",
       '<p class="size-diff">' +
-        (a.w > b.w ? a.name : b.name) +
-        " is " +
-        delta +
-        ' mm wider. <a href="/compare/?a=' +
+        describe(a, b) +
+        ' <a href="/compare/?a=' +
         a.id +
         "&amp;b=" +
         b.id +
@@ -203,19 +172,23 @@ function render() {
     );
   }
   layout();
-  rotation(degrees);
+  rotate(degrees);
 }
+
 function pick(i) {
+  if (!models[i]) return;
   first = i;
   second = null;
-  degrees = 0;
-  screens[i].app = "Home";
+  degrees = tilt = 0;
+  task.value = "";
+  byId("demo-hint").textContent =
+    "Unlock the screen or pick an activity to try.";
+  screens[i].app = "Lock";
   compare.replaceChildren(
     new Option("One phone", ""),
-    ...models.flatMap((m, n) =>
-      n === i ? [] : [new Option(m.name, String(n))],
-    ),
+    ...models.filter((_, n) => n !== i).map((m) => new Option(m.name, m.id)),
   );
+  document.body.classList.add("holding-phone");
   if (!dialog.open) dialog.showModal();
   render();
   dialog.scrollTop = 0;
@@ -224,32 +197,73 @@ document
   .querySelectorAll("[data-pick]")
   .forEach((b) => (b.onclick = () => pick(Number(b.dataset.pick))));
 byId("put-back").onclick = () => dialog.close();
+dialog.addEventListener("close", () =>
+  document.body.classList.remove("holding-phone"),
+);
 compare.onchange = () => {
-  second = compare.value === "" ? null : Number(compare.value);
-  if (second !== null) screens[second].app = "Home";
+  second =
+    compare.value === ""
+      ? null
+      : models.findIndex((m) => m.id === compare.value);
+  if (second !== null) screens[second].app = task.value || "Lock";
   render();
 };
-slider.oninput = () => rotation(slider.value);
-byId("flip").onclick = () => rotation(Math.abs(degrees) < 85 ? 180 : 0);
+task.onchange = () => switchTask(task.value || "Lock");
+slider.oninput = () => rotate(slider.value, 0);
+byId("flip").onclick = () =>
+  rotate(Math.abs(degrees) < 75 && Math.abs(tilt) < 65 ? 180 : 0, 0);
+byId("profile").onclick = () => rotate(90, 0);
 let drag = null;
 stage.onpointerdown = (e) => {
-  if (e.target.closest("button,textarea") || e.button !== 0) return;
-  drag = { x: e.clientX, deg: degrees };
+  if (e.target.closest(".glass,button") || e.button !== 0) return;
+  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, deg: degrees, tilt };
   stage.setPointerCapture(e.pointerId);
 };
 stage.onpointermove = (e) => {
-  if (drag)
-    rotation(
-      Math.round(
-        ((((drag.deg + (e.clientX - drag.x) * 0.9 + 540) % 360) + 360) % 360) -
-          180,
-      ),
-    );
+  if (!drag || drag.id !== e.pointerId) return;
+  const yaw = Math.round(
+    ((((drag.deg + (e.clientX - drag.x) * 0.9 + 180) % 360) + 360) % 360) - 180,
+  );
+  rotate(
+    yaw,
+    Math.max(-72, Math.min(72, drag.tilt - (e.clientY - drag.y) * 0.6)),
+  );
 };
-stage.onpointercancel = stage.onpointerup = () => {
+stage.onlostpointercapture = () => {
   drag = null;
 };
 new ResizeObserver(layout).observe(stage);
+calibration.oninput = () =>
+  calibration
+    .closest("details")
+    .style.setProperty("--reference", calibration.value + "px");
+byId("actual-size").onclick = () => {
+  calibrated = calibration.valueAsNumber / 50;
+  layout();
+};
+byId("fit-size").onclick = () => {
+  calibrated = null;
+  layout();
+};
+
+const search = byId("shop-search"),
+  brand = byId("shop-brand");
+function filter() {
+  let shown = 0;
+  for (const b of document.querySelectorAll("[data-pick]")) {
+    const m = models[b.dataset.pick],
+      query = search.value.trim().toLowerCase();
+    b.hidden =
+      !!(brand.value && m.brand !== brand.value) ||
+      !m.name.toLowerCase().includes(query);
+    if (!b.hidden) shown++;
+  }
+  byId("shop-results").textContent = shown
+    ? shown + (shown === 1 ? " phone" : " phones")
+    : "No matching phones. Try another model or brand.";
+}
+search.oninput = brand.onchange = filter;
+
 function fallback() {
   room.classList.add("no-render");
   const status = room.querySelector(".room-status");
@@ -260,8 +274,15 @@ function fallback() {
   document.querySelector(".shop-bar + p").hidden = true;
 }
 room.addEventListener("roomunavailable", fallback);
-const initial = models.findIndex(
-  (m) => m.id === new URLSearchParams(location.search).get("phone"),
-);
-if (initial >= 0) pick(initial);
+const param = new URLSearchParams(location.search);
+const initial = models.findIndex((m) => m.id === param.get("phone"));
+if (initial >= 0) {
+  pick(initial);
+  if (
+    [...compare.options].some((option) => option.value === param.get("compare"))
+  ) {
+    compare.value = param.get("compare");
+    compare.onchange();
+  }
+}
 import("./room.bundle.mjs").then((m) => m.openRoom(room, pick)).catch(fallback);

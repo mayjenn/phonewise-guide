@@ -150,7 +150,9 @@ function app(p, title, desc, slot) {
 put(
   "/shop/",
   "3D phone shop",
-  "Explore a virtual phone shop, handle six scale models and try interactive screen previews.",
+  "Walk through a virtual phone shop and compare " +
+    showroomModels.length +
+    " scale models and interactive screen previews.",
   shopPage(),
   false,
 );

@@ -218,9 +218,10 @@ try {
     const fov = viewport.width < viewport.height ? 67 : 48;
     const focal = viewport.height / (2 * Math.tan((fov * Math.PI) / 360));
     await page.mouse.click(
-      viewport.x + viewport.width / 2 - (0.395 * focal) / 1.5,
+      viewport.x + viewport.width / 2 - (0.72 * focal) / 1.5,
       viewport.y + viewport.height * 0.5,
     );
+
     const bench = page.locator("#shop-bench");
     await bench
       .getByRole("heading", { name: "Pixel 8", exact: true })
@@ -228,22 +229,98 @@ try {
     await bench.getByRole("button", { name: "Show back" }).click();
     assert.equal(await page.locator("#rotation").inputValue(), "180");
     await bench.getByRole("button", { name: "Show front" }).click();
-    await bench.getByRole("button", { name: "Notes", exact: false }).click();
-    await bench.getByRole("textbox").fill("Test the keyboard");
-    await bench
+    await page.locator("#bench-compare").selectOption("galaxy-s25-ultra");
+    await page.locator("#demo-task").selectOption("Camera");
+    const pixel = bench.getByRole("group", { name: "Pixel 8", exact: true });
+    const galaxy = bench.getByRole("group", {
+      name: "Galaxy S25 Ultra",
+      exact: true,
+    });
+    await galaxy.getByRole("button", { name: "5× telephoto" }).click();
+    assert.equal(
+      await pixel.getByRole("button", { name: "5× telephoto" }).count(),
+      0,
+    );
+    await galaxy.getByRole("button", { name: "Take demo photo" }).click();
+    await galaxy.getByRole("button", { name: "Open gallery" }).click();
+    await galaxy.getByText("Sample image · 5× framing").waitFor();
+    await galaxy.locator(".camera-scene img").evaluate((img) => img.decode());
+    await page.locator("#demo-task").selectOption("Notes");
+    await pixel.getByRole("textbox").fill("Test the keyboard");
+    await galaxy
       .getByRole("button", { name: "Return to demo home screen" })
       .click();
-    await bench
-      .getByRole("button", { name: "Wallpapers", exact: false })
-      .click();
-    await bench.getByRole("button", { name: "Apricot" }).click();
-    await bench
-      .getByRole("button", { name: "Return to demo home screen" })
-      .click();
-    await page.locator("#bench-compare").selectOption("5");
+    await galaxy.getByRole("button", { name: "All apps" }).click();
+    await galaxy.getByRole("button", { name: "S Pen" }).click();
+    await galaxy.getByLabel("Practice handwriting with a pointer").waitFor();
+    await page.locator("#demo-task").selectOption("Controls");
+    await pixel.getByRole("button", { name: "Wi-Fi" }).click();
+    assert.equal(
+      await pixel
+        .getByRole("button", { name: "Wi-Fi" })
+        .getAttribute("aria-pressed"),
+      "false",
+    );
+    assert.equal(
+      await galaxy
+        .getByRole("button", { name: "Wi-Fi" })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    await page.locator("#bench-compare").selectOption("galaxy-s24-ultra");
     assert.match(await page.locator("#bench-info").innerText(), /8.2 mm wider/);
+    await bench.getByRole("button", { name: "Show edge" }).click();
+    assert.equal(await page.locator("#rotation").inputValue(), "90");
+    await bench.getByRole("button", { name: "Show front" }).click();
+    await bench.evaluate((el) => { el.scrollTop = 0; });
+    await bench.screenshot({ path: ".qa/" + name + "-shop-front.png" });
     await bench.getByRole("button", { name: "Show back" }).click();
     await bench.screenshot({ path: ".qa/" + name + "-shop-compare.png" });
+    await bench.getByRole("button", { name: "Put back" }).click();
+    await page.locator("#shop-search").fill("iPhone Air");
+    await page.getByText("1 phone", { exact: true }).waitFor();
+    await page.locator(".shop-tile:visible").click();
+    await bench
+      .getByRole("heading", { name: "iPhone Air", exact: true })
+      .waitFor();
+    await bench
+      .getByRole("button", { name: "Wake or lock iPhone Air" })
+      .click();
+    const screen = bench.locator(".glass");
+    const box = await screen.boundingBox();
+    await page.mouse.move(box.x + box.width * 0.82, box.y + box.height * 0.07);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.33, {
+      steps: 6,
+    });
+    await page.mouse.up();
+    await bench.getByRole("heading", { name: "Control Center" }).waitFor();
+    await bench.getByText("Calibrate to actual size").click();
+    await bench.locator("#calibration-scale").fill("130");
+    await bench.getByRole("button", { name: "Use calibrated size" }).click();
+    const body = await bench.locator(".handset").boundingBox();
+    assert(Math.abs(body.width - 74.7 * 2.6) < 1);
+    await page.locator("#demo-task").selectOption("Reach");
+    await bench.getByRole("button", { name: "Top left" }).click();
+    await bench.getByText("1 of 5 reached").waitFor();
+    await bench.getByRole("button", { name: "Fit to screen" }).click();
+    await bench.getByRole("button", { name: "Put back" }).click();
+    await page
+      .getByRole("button", { name: "More iPhones", exact: true })
+      .click();
+    await room.scrollIntoViewIfNeeded();
+    const rear = await room.locator("canvas").boundingBox();
+    await page.mouse.click(
+      rear.x + rear.width / 2 - (0.72 * focal) / 1.5,
+      rear.y + rear.height / 2,
+    );
+    await bench
+      .getByRole("heading", { name: "iPhone SE (3rd gen)", exact: true })
+      .waitFor();
+    await bench
+      .getByRole("button", { name: "Press iPhone Home button" })
+      .click();
+    await bench.getByRole("button", { name: "App Library" }).waitFor();
     await bench.getByRole("button", { name: "Put back" }).click();
     await room.focus();
     const before = await room.screenshot();
@@ -257,9 +334,11 @@ try {
     await page
       .getByRole("button", { name: "Buying tools", exact: true })
       .click();
+    await room.scrollIntoViewIfNeeded();
+    const toolView = await room.locator("canvas").boundingBox();
     await page.mouse.click(
-      viewport.x + viewport.width / 2,
-      viewport.y + viewport.height / 2,
+      toolView.x + toolView.width / 2,
+      toolView.y + toolView.height / 2,
     );
     await page.waitForURL("**/compare/");
     if (name === "small") {

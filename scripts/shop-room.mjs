@@ -162,7 +162,7 @@ export function openRoom(host, pick) {
       0.64,
       label(title + "  ↗"),
       (i - 1) * -3,
-      1.75,
+      2.8,
       7.62,
     );
     panel.rotation.y = Math.PI;
@@ -220,9 +220,9 @@ export function openRoom(host, pick) {
       c.fillText(text, w / 2, 100);
     });
   }
-  function handset(m, i, x) {
+  function handset(m, i, x, counter) {
     const g = new T.Group();
-    scene.add(g);
+    counter.add(g);
     g.position.set(x, 1.03, 0.02);
     g.rotation.x = -0.18;
     const w = m.w * 0.002,
@@ -230,7 +230,7 @@ export function openRoom(host, pick) {
       d = m.d * 0.002;
     rounded(w, h, d, 0.011, m.color, 0, h / 2, 0, g);
     const screen = graphic(180, 384, (c, W, H) => {
-      const [p, a] = tones[Math.floor(i / 2)];
+      const [p, a] = tones[m.group];
       let grad = c.createLinearGradient(0, 0, W, H);
       grad.addColorStop(0, a);
       grad.addColorStop(1, p);
@@ -259,12 +259,37 @@ export function openRoom(host, pick) {
       c.font = "34px Arial";
       c.textAlign = "center";
       c.fillText("09:41", W / 2, 95);
+      c.fillStyle = "#131c1c";
+      if (m.cut !== "home") {
+        const cut = m.cut === "notch" ? 78 : m.cut === "island" ? 53 : 12;
+        c.beginPath();
+        c.roundRect((W - cut) / 2, m.cut === "notch" ? 4 : 13, cut, 12, 6);
+        c.fill();
+      }
     });
     picture(w * 0.97, h * 0.98, screen, 0, h / 2, d / 2 + 0.001, g);
-    const stand = rounded(0.22, 0.042, 0.16, 0.016, "#45574d", x, 1.015, 0.02);
-    const plaque = picture(0.53, 0.132, label(m.name), x, 1.008, 0.245);
+    const stand = rounded(
+      0.22,
+      0.042,
+      0.16,
+      0.016,
+      "#45574d",
+      x,
+      1.015,
+      0.02,
+      counter,
+    );
+    const plaque = picture(
+      0.43,
+      0.132,
+      label(m.name),
+      x,
+      1.008,
+      0.245,
+      counter,
+    );
     plaque.rotation.x = -0.68;
-    const hit = box(0.55, 0.49, 0.36, "#fff", x, 1.15, 0.06);
+    const hit = box(0.43, 0.49, 0.36, "#fff", x, 1.15, 0.06, counter);
     hit.material.visible = false;
     for (const target of [hit, stand, plaque]) {
       target.userData.pick = i;
@@ -275,21 +300,32 @@ export function openRoom(host, pick) {
     const x = (k - 1) * 2.65;
     rounded(2.42, 1.56, 0.09, 0.04, "#d9d4bc", x, 2.06, -1.5);
     picture(2.35, 1.47, sign(n, k), x, 2.06, -1.443);
-    rounded(2.05, 0.1, 0.83, 0.048, "#d9be91", x, 0.94, 0.02);
-    rounded(
-      1.68,
-      0.82,
-      0.56,
-      0.045,
-      ["#496559", "#687456", "#625d6a"][k],
-      x,
-      0.48,
-      0.02,
-    );
-    box(1.57, 0.045, 0.48, "#403f38", x, 0.045, 0.02);
-    box(1.58, 0.018, 0.575, "#ae9975", x, 0.16, 0.02);
-    for (let j = 0; j < 2; j++)
-      handset(models[k * 2 + j], k * 2 + j, x + (j - 0.5) * 0.79);
+    for (let row = 0; row < 2; row++) {
+      const g = new T.Group();
+      scene.add(g);
+      g.position.set(row ? -x : x, 0, row ? 7 : 0);
+      if (row) g.rotation.y = Math.PI;
+      rounded(2.14, 0.1, 0.83, 0.048, "#d9be91", 0, 0.94, 0.02, g);
+      rounded(
+        1.82,
+        0.82,
+        0.56,
+        0.045,
+        ["#496559", "#687456", "#625d6a"][k],
+        0,
+        0.48,
+        0.02,
+        g,
+      );
+      box(1.73, 0.045, 0.48, "#403f38", 0, 0.045, 0.02, g);
+      box(1.74, 0.018, 0.575, "#ae9975", 0, 0.16, 0.02, g);
+      picture(1.05, 0.23, label(n), 0, 0.69, 0.305, g);
+      const entries = models
+        .map((m, i) => ({ m, i }))
+        .filter(({ m }) => m.group === k)
+        .slice(row * 4, row * 4 + 4);
+      entries.forEach(({ m, i }, j) => handset(m, i, (j - 1.5) * 0.48, g));
+    }
   });
   function plant(x, z) {
     mesh(
@@ -347,7 +383,7 @@ export function openRoom(host, pick) {
     const nz = clamp(
       z - Math.cos(yaw) * forward - Math.sin(yaw) * side,
       0.68,
-      7,
+      6.32,
     );
     x = nx;
     z = nz;
@@ -437,10 +473,11 @@ export function openRoom(host, pick) {
     (b) =>
       (b.onclick = () => {
         const k = Number(b.dataset.station);
-        x = k < 0 ? 0 : (k - 1) * 2.65;
-        z = k < 0 ? 4.6 : 1.55;
-        yaw = k === -2 ? Math.PI : 0;
-        pitch = k === -2 ? 0.07 : k < 0 ? -0.13 : -0.22;
+        const rear = k >= 3;
+        x = k < 0 ? 0 : ((k % 3) - 1) * (rear ? -2.65 : 2.65);
+        z = k < 0 ? 4.6 : rear ? 5.45 : 1.55;
+        yaw = k === -2 || rear ? Math.PI : 0;
+        pitch = k === -2 ? 0.39 : k < 0 ? -0.13 : -0.22;
         document
           .querySelectorAll("[data-station]")
           .forEach((v) => v.setAttribute("aria-pressed", String(v === b)));
