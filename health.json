@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-06T18:47:06.832Z",
+  "checked": "2026-12-07T23:54:20.813Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -285,10 +285,70 @@
       "at": "2026-12-06T18:47:06.832Z",
       "status": 200,
       "method": "GET"
+    },
+    "https://us.nothing.tech/pages/nothing-phone-4a-series-pre-order-terms-and-conditions/": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://us.nothing.tech/llms.txt": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/highly-anticipated-samsung-galaxy-z-trifold-available-u-s-jan-30/": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://motorolanews.com/introducing-the-moto-g-power-2026-where-design-meets-durability/": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://en-us.support.motorola.com/app/answers/detail/a_id/190571/p/10843": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-introducing-galaxy-z-trifold-shape-whats-next-mobile-innovation/": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://motorolanews.com/meet-the-new-moto-g-and-moto-g-play-designed-for-streaming-snapping-and-staying-powered-up/": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://www.motorola.com/us/en/p/phones/moto-g/moto-g-2026/pmipmhz42mm": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-welcomes-galaxy-a17-5g-galaxy-tab-a11-galaxy-ecosystem/": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://en-us.support.motorola.com/app/answers/detail/a_id/189848/p/1422%2C": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://en-us.support.motorola.com/app/answers/detail/a_id/189798/~/sp%C3%A9cifications--moto-g-2026": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-pro-fold/": {
+      "at": "2026-12-07T23:54:20.813Z",
+      "status": 200,
+      "method": "GET"
     }
   },
   "broken": 0,
-  "unconfirmed": 7,
+  "unconfirmed": 12,
   "specReviewDue": [],
   "releaseCandidates": [
     {
