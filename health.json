@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-07T23:54:20.813Z",
+  "checked": "2026-12-08T21:59:13.208Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -343,6 +343,66 @@
     },
     "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-pro-fold/": {
       "at": "2026-12-07T23:54:20.813Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/125091": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/125090": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/meet-samsung-galaxy-s25-fe-gateway-galaxy-ai-flagship-essentials/": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/125092": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2025/09/introducing-iphone-air-a-powerful-new-iphone-with-a-breakthrough-design/": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-galaxy-z-flip7-a-pocket-sized-ai-powerhouse-with-a-new-edge-to-edge-flexwindow/": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-pro-xl/": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.samsung.com/global/sustainability/landing_hub-file/AZfy7rlKMwIALYMa/Galaxy_Z_Flip7_Environmental_Report_EN.pdf#page=6": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-galaxy-z-fold7-raising-the-bar-for-smartphones/": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://us.nothing.tech/products/phone-3?Colour=White": {
+      "at": "2026-12-08T21:59:13.208Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.samsung.com/global/sustainability/landing_hub-file/AZfy7mI6Mu0ALYMa/Galaxy_Z_Fold7_Environmental_Report_EN.pdf#page=6": {
+      "at": "2026-12-08T21:59:13.208Z",
       "status": 200,
       "method": "GET"
     }
