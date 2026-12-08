@@ -1,0 +1,8 @@
+# Phonewise maintenance log
+
+## December 7, 2026
+
+- The last two scheduled GitHub Actions runs completed successfully. The home page, showroom, finder, guides, dashboard, and price tracker each returned HTTP 200. [Maintenance runs](https://github.com/mayjenn/phonewise-guide/actions)
+- The published snapshot showed two fresh new offers, five refurbished offers, and 36 used listings. Seller shipping and handling may be extra on used listings. The source monitor recorded zero confirmed missing URLs and 12 access denials that remain unconfirmed. No specifications were due for review. [Source health](https://raw.githubusercontent.com/mayjenn/phonewise-guide/observations/health.json)
+- Reviewed U.S. announcements from Apple, Google, Samsung, Motorola, and OnePlus. No newly available U.S. handset was verified during this review. Google's December announcement covered software features. [Apple iPhone newsroom](https://www.apple.com/newsroom/topics/iphone/) · [December Android Drop](https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/) · [Samsung Newsroom](https://news.samsung.com/us/) · [Motorola News](https://motorolanews.com/) · [OnePlus U.S. support notice](https://service.oneplus.com/us/announcement-july2026)
+- The encrypted report through December 6 opened successfully. Traffic, finder starts and completions, outbound clicks, search queries, and revenue were unavailable. This is an early check before the day-30 review. Demand is inconclusive. Authorize measurement to collect the first usable sample. [Measurement setup](README.md#measurement-and-owner-access)
