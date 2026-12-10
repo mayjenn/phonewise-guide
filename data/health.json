@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-08T21:59:13.208Z",
+  "checked": "2026-12-10T00:59:47.744Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -405,10 +405,70 @@
       "at": "2026-12-08T21:59:13.208Z",
       "status": 200,
       "method": "GET"
+    },
+    "https://motorolanews.com/versatility-redefined-introducing-the-new-motorola-edge-2025/": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://us.nothing.tech/pages/pre-order-offer": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/meet-samsung-galaxy-s25-edge-engineering-marvel-of-new-slim-hardware-innovation/": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://motorolanews.com/creativity-meets-durability-in-the-new-moto-g-stylus-2025/": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://motorolanews.com/the-new-generation-of-motorola-razr-is-here-with-the-most-powerful-flip-phone-in-the-world-elevating-every-experience-with-moto-ai/": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://www.motorola.com/us/en/p/phones/razr/razr-ultra/pmipmhn40ms": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://motorolanews.com/motorola-unveils-next-gen-entertainment-powerhouses-the-new-moto-g-and-moto-g-power/": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://en-us.support.motorola.com/app/answers/detail/a_id/185268/p/11126": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=173": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://en-us.support.motorola.com/app/answers/detail/a_id/184283/p/30%2C2669%2C5465%2C": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://en-us.support.motorola.com/app/product_page/faqs/page/25/page/23": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://www.motorola.com/us/en/p/phones/moto-g/moto-g-2025/pmipmhh39mq": {
+      "at": "2026-12-10T00:59:47.744Z",
+      "status": 200,
+      "method": "GET"
     }
   },
   "broken": 0,
-  "unconfirmed": 12,
+  "unconfirmed": 19,
   "specReviewDue": [],
   "releaseCandidates": [
     {
