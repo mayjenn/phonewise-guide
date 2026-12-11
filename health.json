@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-10T00:59:47.744Z",
+  "checked": "2026-12-11T03:39:27.385Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -465,10 +465,70 @@
       "at": "2026-12-10T00:59:47.744Z",
       "status": 200,
       "method": "GET"
+    },
+    "https://en-us.support.motorola.com/app/answers/detail/a_id/187130/~/specifications---motorola-razr-%2B-2025/": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://us.nothing.tech/pages/beta-program": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://checkout-eu.nothing.tech/pages/cmf-phone-2-pro": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.nothing.tech/hc/en-us/articles/32978974952593-Does-the-Phone-support-wireless-charging": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://help.motorola.com/hc/5525/17/na/en-us/CGT2002173049.html": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://checkout-eu.nothing.tech/pages/phone-3a": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://community.oneplus.com/thread/1734468328384102406": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.oneplus.com/uk/13/specs": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.oneplus.com/uk/psti": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://service.oneplus.com/us/announcement-july2026": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.oneplus.com/uk/13r/specs": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/121029": {
+      "at": "2026-12-11T03:39:27.385Z",
+      "status": 200,
+      "method": "GET"
     }
   },
   "broken": 0,
-  "unconfirmed": 19,
+  "unconfirmed": 21,
   "specReviewDue": [],
   "releaseCandidates": [
     {
