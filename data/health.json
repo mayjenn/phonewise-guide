@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-11T03:39:27.385Z",
+  "checked": "2026-12-12T03:30:55.382Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -525,10 +525,70 @@
       "at": "2026-12-11T03:39:27.385Z",
       "status": 200,
       "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2024/09/apple-introduces-iphone-16-and-iphone-16-plus/": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/121030": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/121031": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/google-pixel-9-pro-fold/": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/121032": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://motorolanews.com/new-motorola-razr-family-2024/": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://www.motorola.com/us/en/compare/index.html?compared=PB2J0006US_PMIPMGS38MH%2CPB250015US_PMIPMGU37M4": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-galaxy-z-fold6-flip6-buds3-series-elevate-galaxy-ai-new-heights-unpacked-2024/": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://motorolanews.com/experience-next-level-entertainment-with-the-new-moto-g-power-5g-and-moto-g-5g/": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/pixel-8a-launch/": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.motorola.com/us/en/us/es/p/phones/razr/razr-gen-4/pmipmgu37m4": {
+      "at": "2026-12-12T03:30:55.382Z",
+      "status": 200,
+      "method": "GET"
     }
   },
   "broken": 0,
-  "unconfirmed": 21,
+  "unconfirmed": 23,
   "specReviewDue": [],
   "releaseCandidates": [
     {
