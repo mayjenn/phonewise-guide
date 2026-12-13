@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-12T03:30:55.382Z",
+  "checked": "2026-12-13T02:07:09.746Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -585,10 +585,70 @@
       "at": "2026-12-12T03:30:55.382Z",
       "status": 200,
       "method": "GET"
+    },
+    "https://www.prnewswire.com/news-releases/a-new-challenger-approaches-oneplus-12r-comes-to-the-us-and-canada-302041492.html": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_4Q_Interim_Report.pdf#page=340": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-galaxy-a35-5g-now-available-in-the-us-offering-awesome-mobile-experiences-to-everyone/": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://motorolanews.com/level-up-the-fun-with-the-new-moto-g-play-2024/": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://en-us.support.motorola.com/app/answers/detail/a_id/177738/p/30%2C": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://www.oneplus.com/uk/12r/specs": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.prnewswire.com/news-releases/smooth-beyond-belief-oneplus-debuts-the-oneplus-12-in-the-united-states-and-canada-867512746.html": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.oneplus.com/uk/12/specs": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/enter-new-era-of-mobile-ai-samsung-galaxy-s24-series/": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/google-pixel-8-pro/": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/04072026/Samsung_HHP_MSRP_Price_File_%28March_2026%29.pdf#page=1": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/galaxy-s24-series-expands-with-s24-fe-a-premium-experience-that-makes-full-galaxy-ai-capabilities-attainable-for-more-users/": {
+      "at": "2026-12-13T02:07:09.746Z",
+      "status": 200,
+      "method": "GET"
     }
   },
   "broken": 0,
-  "unconfirmed": 23,
+  "unconfirmed": 25,
   "specReviewDue": [],
   "releaseCandidates": [
     {
