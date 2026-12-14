@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-13T02:07:09.746Z",
+  "checked": "2026-12-14T02:02:19.199Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -645,10 +645,70 @@
       "at": "2026-12-13T02:07:09.746Z",
       "status": 200,
       "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111830": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111831": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111828": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111829": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/google-pixel-7a-fold-tablet-ai-features/": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.google.com/pixelphone/thread/215074384/introducing-the-pixel-fold?hl=en-gb": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://news.samsung.com/us/samsung-galaxy-zflip5-zfold5-elivering-flexibility-versatility-without-compromise-unpacked-2023": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.prnewswire.com/news-releases/oneplus-welcomes-2023-with-the-launch-of-three-flagship-products-in-the-us-and-canada-301740410.html": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/pixel-7a-io-2023/": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.oneplus.com/uk/11/specs": {
+      "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
     }
   },
   "broken": 0,
-  "unconfirmed": 25,
+  "unconfirmed": 26,
   "specReviewDue": [],
   "releaseCandidates": [
     {
