@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14T02:02:19.199Z",
+  "checked": "2026-12-15T07:47:46.507Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -703,6 +703,66 @@
     },
     "https://www.oneplus.com/uk/11/specs": {
       "at": "2026-12-14T02:02:19.199Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://checkout.nothing.tech/pages/about": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://checkout-us.nothing.tech/products/phone-2": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://checkout-eu.nothing.tech/pages/phone-2": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/pixel-7-pixel-7-pro/": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111854": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.prnewswire.com/news-releases/oneplus-launches-the-oneplus-10t-5g-and-oxygenos-13-in-new-york-city-301598959.html": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111850": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.oneplus.com/uk/10t/specs": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max/": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111849": {
+      "at": "2026-12-15T07:47:46.507Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111846": {
+      "at": "2026-12-15T07:47:46.507Z",
       "status": 200,
       "method": "GET"
     }
