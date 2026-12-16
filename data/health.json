@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15T07:47:46.507Z",
+  "checked": "2026-12-16T04:47:44.928Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -765,12 +765,82 @@
       "at": "2026-12-15T07:47:46.507Z",
       "status": 200,
       "method": "GET"
+    },
+    "https://www.prnewswire.com/news-releases/the-oneplus-10-pro-5g-launches-in-the-united-states--canada-301514284.html": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 403,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/pixel-6a-io-2022/": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.oneplus.com/uk/10-pro/specs": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/meet-pixel-6-pixel-6-pro/": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111866": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2022/03/apple-announces-the-new-iphone-se-a-powerful-smartphone-in-an-iconic-design/": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2021/09/apple-unveils-iphone-13-pro-and-iphone-13-pro-max-more-pro-than-ever-before/": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111873": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111871": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/pixel5a-with-5g-new-google-phone/": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.google.com/pixelphone/answer/16043605?hl=en": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111870": {
+      "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
     }
   },
   "broken": 0,
-  "unconfirmed": 26,
+  "unconfirmed": 27,
   "specReviewDue": [],
   "releaseCandidates": [
+    {
+      "title": "Beyond the Global Goals App: Young Leaders Turn Galaxy Users’ Support Into Real-World Change",
+      "url": "https://news.samsung.com/us/samsung-global-goals-app-young-leaders-galaxy-real-world-change/",
+      "found": "2026-12-16"
+    },
+    {
+      "title": "Samsung Expands Advanced Health Features to the Galaxy Watch8 Series With One UI 9 Watch",
+      "url": "https://news.samsung.com/us/samsung-health-features-galaxy-watch8-series-one-ui-9-watch/",
+      "found": "2026-12-16"
+    },
     {
       "title": "Samsung Galaxy and Match Group Invite You to Reconsider Your Type at &#8216;Switch Island&#8217;",
       "url": "https://news.samsung.com/us/samsung-galaxy-match-group-invite-reconsider-type-switch-island/",
