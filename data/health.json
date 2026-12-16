@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16T04:47:44.928Z",
+  "checked": "2026-12-16T19:58:09.020Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -823,6 +823,66 @@
     },
     "https://support.apple.com/en-us/111870": {
       "at": "2026-12-16T04:47:44.928Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2020/10/apple-announces-iphone-12-and-iphone-12-mini-a-new-era-for-iphone-with-5g/": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111874": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111877": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/new-5g-pixels-more-helpful-features/": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111876": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2020/10/apple-introduces-iphone-12-pro-and-iphone-12-pro-max-with-5g/": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/pixel4a-new-helpful-google-phone/": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111882": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111875": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://blog.google/products-and-platforms/devices/pixel/pixel-4/": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2020/04/iphone-se-a-powerful-new-smartphone-in-a-popular-design/": {
+      "at": "2026-12-16T19:58:09.020Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111865": {
+      "at": "2026-12-16T19:58:09.020Z",
       "status": 200,
       "method": "GET"
     }
