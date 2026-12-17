@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16T19:58:09.020Z",
+  "checked": "2026-12-17T16:43:36.966Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -885,12 +885,82 @@
       "at": "2026-12-16T19:58:09.020Z",
       "status": 200,
       "method": "GET"
+    },
+    "https://support.apple.com/en-us/111879": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2019/09/iphone-11-pro-and-iphone-11-pro-max-the-most-powerful-and-advanced-smartphones/": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2019/09/apple-introduces-dual-camera-iphone-11/": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111878": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111868": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2018/10/iphone-xr-available-for-pre-order-on-friday-october-19/": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111880": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2018/09/iphone-xs-and-iphone-xs-max-bring-the-best-and-biggest-displays-to-iphone/": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111881": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111864": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111976": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/": {
+      "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
     }
   },
   "broken": 0,
   "unconfirmed": 27,
   "specReviewDue": [],
   "releaseCandidates": [
+    {
+      "title": "Setting Up Your New Galaxy Watch and Galaxy Buds",
+      "url": "https://news.samsung.com/us/setting-up-new-samsung-galaxy-watch-galaxy-buds/",
+      "found": "2026-12-17"
+    },
+    {
+      "title": "New Study Finds Samsung Galaxy Watch Helped Detect Signs of Moderate-to-Severe Sleep Apnea",
+      "url": "https://news.samsung.com/us/new-study-finds-samsung-galaxy-watch-helped-detect-signs-of-moderate-to-severe-sleep-apnea/",
+      "found": "2026-12-17"
+    },
     {
       "title": "Beyond the Global Goals App: Young Leaders Turn Galaxy Users’ Support Into Real-World Change",
       "url": "https://news.samsung.com/us/samsung-global-goals-app-young-leaders-galaxy-real-world-change/",
