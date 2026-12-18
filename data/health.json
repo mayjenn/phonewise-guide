@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17T16:43:36.966Z",
+  "checked": "2026-12-18T16:23:18.558Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -943,6 +943,66 @@
     },
     "https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/": {
       "at": "2026-12-17T16:43:36.966Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111950": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2017/09/iphone-8-and-iphone-8-plus-a-new-generation-of-iphone/": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111943": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/112005": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111953": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2016/09/apple-introduces-iphone-7-iphone-7-plus/": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111952": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2015/09/09Apple-Introduces-iPhone-6s-iPhone-6s-Plus/": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2016/03/21Apple-Introduces-iPhone-SE-The-Most-Powerful-Phone-with-a-Four-inch-Display/": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2014/09/09Apple-Announces-iPhone-6-iPhone-6-Plus-The-Biggest-Advancements-in-iPhone-History/": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111996": {
+      "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111954": {
+      "at": "2026-12-18T16:23:18.558Z",
       "status": 200,
       "method": "GET"
     }
