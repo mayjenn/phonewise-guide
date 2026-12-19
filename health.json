@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18T16:23:18.558Z",
+  "checked": "2026-12-19T15:30:41.969Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-05T01:42:51.248Z",
@@ -1003,6 +1003,66 @@
     },
     "https://support.apple.com/en-us/111954": {
       "at": "2026-12-18T16:23:18.558Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2013/09/16iPhone-5s-iPhone-5c-Arrive-on-Friday-September-20/": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111940": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111917": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/111973": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2012/09/12Apple-Introduces-iPhone-5/": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/112016": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/112004": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2011/10/10iPhone-4S-Pre-Orders-Top-One-Million-in-First-24-Hours/": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/112562": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2009/06/08Apple-Announces-the-New-iPhone-3GS-The-Fastest-Most-Powerful-iPhone-Yet/": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://www.apple.com/newsroom/2010/06/07Apple-Presents-iPhone-4/": {
+      "at": "2026-12-19T15:30:41.969Z",
+      "status": 200,
+      "method": "GET"
+    },
+    "https://support.apple.com/en-us/112307": {
+      "at": "2026-12-19T15:30:41.969Z",
       "status": 200,
       "method": "GET"
     }
