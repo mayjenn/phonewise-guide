@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21T19:52:14.785Z",
+  "checked": "2026-12-22T17:37:17.522Z",
   "checks": {
     "https://www.samsung.com/us/support/answer/ANS10001972/": {
       "at": "2026-12-21T19:52:14.785Z",
@@ -22,42 +22,42 @@
       "method": "GET"
     },
     "https://news.samsung.com/us/samsung-galaxy-s25-series-sets-standard-of-ai-phone-true-ai-companion-unpacked2025/": {
-      "at": "2026-12-05T01:42:53.885Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
     "https://news.samsung.com/us/samsung-new-galaxy-a56-a36-a26-5g-marks-step-forward-with-ai-for-everyone/": {
-      "at": "2026-12-05T01:42:53.885Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
     "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/": {
-      "at": "2026-12-05T01:42:53.885Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
     "https://blog.google/products-and-platforms/devices/pixel/google-pixel-9-pro-xl/": {
-      "at": "2026-12-05T01:42:53.885Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
     "https://support.google.com/pixelphone/answer/7158570?hl=en": {
-      "at": "2026-12-05T01:42:53.885Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
     "https://support.google.com/pixelphone/answer/4457705?hl=en": {
-      "at": "2026-12-05T01:42:53.885Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
     "https://blog.google/products-and-platforms/devices/pixel/google-pixel-9a/": {
-      "at": "2026-12-05T01:42:53.885Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
     "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10a/": {
-      "at": "2026-12-05T01:42:53.885Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
@@ -147,22 +147,22 @@
       "method": "GET"
     },
     "https://www.apple.com/shop/refurbished/about": {
-      "at": "2026-12-05T01:42:51.248Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
     "https://support.apple.com/en-us/108429": {
-      "at": "2026-12-05T01:42:51.248Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
     "https://www.phonearena.com/howdowerate/battery.md": {
-      "at": "2026-12-05T01:42:51.248Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 403,
       "method": "GET"
     },
     "https://dolphin-emu.org/docs/guides/performance-guide/": {
-      "at": "2026-12-05T01:42:51.248Z",
+      "at": "2026-12-22T17:37:17.522Z",
       "status": 200,
       "method": "GET"
     },
@@ -1091,6 +1091,11 @@
   "unconfirmed": 27,
   "specReviewDue": [],
   "releaseCandidates": [
+    {
+      "title": "Top Galaxy Watch Features to Bring in the New Year",
+      "url": "https://news.samsung.com/us/samsung-top-galaxy-watch-features-new-year/",
+      "found": "2026-12-22"
+    },
     {
       "title": "Setting Up Your New Galaxy Watch and Galaxy Buds",
       "url": "https://news.samsung.com/us/setting-up-new-samsung-galaxy-watch-galaxy-buds/",
